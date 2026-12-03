@@ -8,7 +8,7 @@
     <!-- 引入 Tailwind CSS 與 Typography 富文本排版外掛 -->
     <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- 引入 Marked.js 解析 Markdown 語法 (作為 Fallback 使用) -->
+    <!-- 引入 Marked.js 解析 Markdown 語法 -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     
     <script>
@@ -28,7 +28,7 @@
                     }
                 }
             }
-        }
+        };
     </script>
     
     <style>
@@ -72,10 +72,11 @@
     <!-- 全域 Toast 容器 -->
     <div id="toast-container" class="fixed top-5 right-5 z-[999999] flex flex-col gap-3 pointer-events-none"></div>
 
+    <!-- 導覽列 -->
     <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm sticky top-0 z-50 transition-all">
         <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <img src="https://i.postimg.cc/fT2sQW09/1.png" alt="TONY STUDIO Logo" class="w-10 h-10 object-contain drop-shadow-sm bg-white rounded-lg p-0.5 border border-slate-100">
+                <img src="https://i.postimg.cc/fT2sQW09/1.png" onerror="this.src='https://placehold.co/80x80/0284c7/ffffff?text=TS'" alt="TONY STUDIO Logo" class="w-10 h-10 object-contain drop-shadow-sm bg-white rounded-lg p-0.5 border border-slate-100">
                 <div>
                     <h1 class="text-lg font-bold text-slate-800 leading-tight tracking-tight">AI 語音與翻譯中心</h1>
                     <p class="text-[11px] text-slate-500 font-medium tracking-wide">TONY STUDIO 企業級專案解決方案 Pro</p>
@@ -83,15 +84,15 @@
             </div>
             
             <div class="flex items-center gap-2 sm:gap-3">
-                <button id="btn-user-guide" class="hidden md:flex items-center gap-2 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-sm font-bold transition-all shadow-sm border border-emerald-200 hover:-translate-y-0.5">
+                <button id="btn-user-guide" type="button" class="hidden md:flex items-center gap-2 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-sm font-bold transition-all shadow-sm border border-emerald-200 hover:-translate-y-0.5">
                     <i class="fas fa-book"></i>
                     <span>操作指南</span>
                 </button>
-                <button id="btn-creator-info" class="hidden md:flex items-center gap-2 px-3 py-2 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg text-sm font-bold transition-all shadow-sm border border-brand-200 hover:-translate-y-0.5">
+                <button id="btn-creator-info" type="button" class="hidden md:flex items-center gap-2 px-3 py-2 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg text-sm font-bold transition-all shadow-sm border border-brand-200 hover:-translate-y-0.5">
                     <i class="fas fa-user-tie"></i>
                     <span>TONY 顧問</span>
                 </button>
-                <button id="btn-api-settings" class="flex items-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm font-medium transition-colors relative group shadow-sm">
+                <button id="btn-api-settings" type="button" class="flex items-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm font-medium transition-colors relative group shadow-sm">
                     <i class="fas fa-key text-slate-500 group-hover:text-slate-700 transition-colors"></i>
                     <span class="hidden sm:inline">API 設定</span>
                     <div id="api-status-indicator" class="w-3 h-3 rounded-full bg-red-500 absolute -top-1 -right-1 border-2 border-white shadow-sm transition-colors duration-300"></div>
@@ -100,16 +101,16 @@
                 <div class="w-px h-6 bg-slate-200 mx-1"></div>
 
                 <!-- Google 登入區塊 -->
-                <button id="btn-google-login" class="flex items-center gap-2 px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-lg text-sm font-bold transition-all shadow-sm hover:-translate-y-0.5">
+                <button id="btn-google-login" type="button" class="flex items-center gap-2 px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-lg text-sm font-bold transition-all shadow-sm hover:-translate-y-0.5">
                     <i class="fab fa-google text-red-500"></i>
                     <span class="hidden sm:inline">登入/註冊</span>
                 </button>
 
                 <!-- 已登入的使用者頭像區塊 -->
                 <div id="user-profile-ui" class="hidden items-center gap-2 bg-slate-100 hover:bg-slate-200 p-1 pr-3 rounded-full border border-slate-200 shadow-inner transition-colors">
-                    <img id="user-avatar" src="https://i.postimg.cc/fT2sQW09/1.png" alt="Avatar" class="w-8 h-8 rounded-full object-cover shadow-sm bg-white">
+                    <img id="user-avatar" src="https://i.postimg.cc/fT2sQW09/1.png" onerror="this.src='https://placehold.co/64x64/0284c7/ffffff?text=U'" alt="Avatar" class="w-8 h-8 rounded-full object-cover shadow-sm bg-white">
                     <span id="user-name" class="text-xs font-bold text-slate-700 max-w-[80px] truncate hidden sm:block"></span>
-                    <button id="btn-logout" class="ml-1 text-slate-400 hover:text-red-500 transition-colors" title="登出">
+                    <button id="btn-logout" type="button" class="ml-1 text-slate-400 hover:text-red-500 transition-colors" title="登出">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </div>
@@ -118,11 +119,74 @@
     </nav>
 
     <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 flex flex-col gap-6 relative">
+        <!-- AI 模型與思考層級控制區 + 即時 Token 與台幣費用監控條 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3.5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div>
+                    <label for="select-gemini-model" class="block text-xs font-bold text-slate-600 mb-1.5 flex flex-wrap items-center justify-between gap-1">
+                        <span><i class="fas fa-microchip text-brand-600 mr-1"></i> 運算模型切換 (動態套用至全部請求)</span>
+                        <span id="model-rate-badge" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">優惠價：輸入 $0.75 / 思考+輸出 $3.75 (每 1M)</span>
+                    </label>
+                    <select id="select-gemini-model" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:ring-2 focus:ring-brand-500 outline-none transition-all cursor-pointer">
+                        <option value="gemini-3.8-flash">gemini-3.8-flash（省錢首選｜2026/12/31 前半價）</option>
+                        <option value="gemini-4-hydrogen">gemini-4-hydrogen（深度推理｜複雜分析專用）</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="select-thinking-level" class="block text-xs font-bold text-slate-600 mb-1.5 flex flex-wrap items-center justify-between gap-1">
+                        <span><i class="fas fa-brain text-purple-600 mr-1"></i> 思考層級 (thinkingConfig.thinkingLevel)</span>
+                        <span id="thinking-compat-badge" class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">3.8-flash 自動略過 thinkingConfig 參數</span>
+                    </label>
+                    <select id="select-thinking-level" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:ring-2 focus:ring-purple-500 outline-none transition-all cursor-pointer">
+                        <option value="AUTO">自動分級 (推薦省錢｜輕量 LOW・一般 MEDIUM・稽核 HIGH)</option>
+                        <option value="LOW">LOW (極速最省)</option>
+                        <option value="MEDIUM">MEDIUM (均衡)</option>
+                        <option value="HIGH">HIGH (深度推理)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 精簡即時 Token 與台幣費用狀態條 -->
+            <div class="bg-slate-900 text-slate-100 rounded-xl px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 text-xs border border-slate-800">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    <span class="font-bold text-brand-300 flex items-center gap-1.5">
+                        <i class="fas fa-coins text-amber-400"></i> 即時費用監控
+                    </span>
+                    <div class="flex flex-wrap items-center gap-2 text-slate-300">
+                        <span class="bg-slate-800 px-2 py-0.5 rounded font-semibold text-slate-200">本次</span>
+                        <span>輸入 <strong id="last-prompt-tokens" class="font-mono text-white">0</strong></span>
+                        <span class="text-slate-600">/</span>
+                        <span>思考 <strong id="last-thought-tokens" class="font-mono text-purple-300">0</strong></span>
+                        <span class="text-slate-600">/</span>
+                        <span>輸出 <strong id="last-output-tokens" class="font-mono text-emerald-300">0</strong></span>
+                        <span class="ml-1 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold font-mono" id="last-cost-twd">NT$ 0.0000</span>
+                    </div>
+                    <div class="hidden sm:block w-px h-4 bg-slate-700"></div>
+                    <div class="flex flex-wrap items-center gap-2 text-slate-300">
+                        <span class="bg-brand-900/60 border border-brand-700/50 px-2 py-0.5 rounded font-semibold text-brand-200">工作階段累計</span>
+                        <span>輸入 <strong id="total-prompt-tokens" class="font-mono text-white">0</strong></span>
+                        <span class="text-slate-600">/</span>
+                        <span>思考 <strong id="total-thought-tokens" class="font-mono text-purple-300">0</strong></span>
+                        <span class="text-slate-600">/</span>
+                        <span>輸出 <strong id="total-output-tokens" class="font-mono text-emerald-300">0</strong></span>
+                        <span class="ml-1 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold font-mono" id="total-cost-twd">NT$ 0.0000</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between lg:justify-end gap-3 text-[11px] text-slate-400 border-t lg:border-t-0 border-slate-800 pt-2 lg:pt-0">
+                    <span>匯率 1 USD = 32.5 TWD｜註：3.8-flash 優惠至 2026/12/31，2027/01/01 起調整為與 4-hydrogen 同價 ($1.50/$7.50)</span>
+                    <button id="btn-reset-token-stats" type="button" class="shrink-0 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors font-bold" title="歸零本工作階段累計統計">
+                        <i class="fas fa-redo-alt mr-1"></i>歸零
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分頁切換 -->
         <div class="flex bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden shrink-0 p-1 gap-1 max-w-xl mx-auto w-full">
-            <button id="tab-btn-stt" class="flex-1 py-3 text-sm font-bold tab-active rounded-lg transition-all duration-300 flex justify-center items-center gap-2 shadow-sm">
+            <button id="tab-btn-stt" type="button" class="flex-1 py-3 text-sm font-bold tab-active rounded-lg transition-all duration-300 flex justify-center items-center gap-2 shadow-sm">
                 <i class="fas fa-wave-square"></i> 語音轉錄 (STT)
             </button>
-            <button id="tab-btn-translate" class="flex-1 py-3 text-sm font-bold tab-inactive rounded-lg transition-all duration-300 flex justify-center items-center gap-2">
+            <button id="tab-btn-translate" type="button" class="flex-1 py-3 text-sm font-bold tab-inactive rounded-lg transition-all duration-300 flex justify-center items-center gap-2">
                 <i class="fas fa-language"></i> 智慧文字翻譯
             </button>
         </div>
@@ -135,35 +199,35 @@
                     <h2 class="text-base font-bold flex items-center gap-2 text-slate-800"><i class="fas fa-cloud-upload-alt text-brand-600"></i> 音訊輸入與專案庫</h2>
                     
                     <div class="flex flex-wrap gap-2 items-center bg-slate-50 p-1.5 rounded-lg border border-slate-100">
-                        <button id="btn-cloud-save" class="px-3 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-md text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm hover:shadow-md hover:-translate-y-0.5" title="將當前進度與音檔同步至雲端">
+                        <button id="btn-cloud-save" type="button" class="px-3 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-md text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm hover:shadow-md hover:-translate-y-0.5" title="將當前進度與音檔同步至雲端">
                             <i class="fas fa-cloud-upload-alt"></i> 雲端存檔
                         </button>
-                        <button id="btn-cloud-load" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 border border-blue-200 shadow-sm" title="開啟雲端專案庫">
+                        <button id="btn-cloud-load" type="button" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 border border-blue-200 shadow-sm" title="開啟雲端專案庫">
                             <i class="fas fa-cloud"></i> 雲端專案庫
                         </button>
                         
                         <div class="w-px h-5 bg-slate-300 mx-1 hidden sm:block"></div>
                         
                         <input type="file" id="load-project-input" accept=".json" class="hidden">
-                        <button id="btn-load-project" class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-600 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 border border-slate-200" title="載入本機端專案檔 (.json)">
+                        <button id="btn-load-project" type="button" class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-600 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 border border-slate-200" title="載入本機端專案檔 (.json)">
                             <i class="fas fa-folder-open"></i> 本機載入
                         </button>
-                        <button id="btn-save-project" class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-600 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 border border-slate-200" title="將進度打包下載至本機 (.json)">
+                        <button id="btn-save-project" type="button" class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-600 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 border border-slate-200" title="將進度與音檔打包下載至本機 (.json)">
                             <i class="fas fa-download"></i> 本機備份
                         </button>
-                        <button id="btn-download-audio" class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-600 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 border border-slate-200" title="獨立下載實體音檔 (.mp3/.wav)">
+                        <button id="btn-download-audio" type="button" class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-600 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 border border-slate-200" title="獨立下載實體音檔 (.mp3/.wav/.webm)">
                             <i class="fas fa-music"></i> 下載音檔
                         </button>
                     </div>
                 </div>
                 
                 <div id="upload-zone" class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center transition-all duration-300 cursor-pointer relative group overflow-hidden bg-slate-50/50 hover:bg-brand-50 hover:border-brand-400">
-                    <input type="file" id="file-upload" class="hidden" accept=".webm,audio/*,video/*">
+                    <input type="file" id="file-upload" class="hidden" accept=".webm,.mp3,.wav,.m4a,.ogg,.aac,.mp4,audio/*,video/*">
                     <div id="upload-icon-container" class="w-16 h-16 mx-auto bg-white shadow-sm group-hover:shadow text-slate-400 group-hover:text-brand-600 rounded-full flex items-center justify-center text-2xl mb-3 transition-all duration-300 group-hover:scale-110">
                         <i class="fas fa-file-audio" id="upload-icon"></i>
                     </div>
                     <p id="upload-text-main" class="text-slate-700 font-bold mb-1 transition-colors">點擊上傳，或將音檔拖曳至此</p>
-                    <p id="upload-text-sub" class="text-xs text-slate-500 bg-amber-50 inline-block px-2 py-1 rounded border border-amber-200"><i class="fas fa-info-circle text-amber-500"></i> 單檔最大支援 30MB。若會議較長，建議分段每 30 分鐘上傳一次，避免 AI 截斷。</p>
+                    <p id="upload-text-sub" class="text-xs text-slate-500 bg-amber-50 inline-block px-2 py-1 rounded border border-amber-200"><i class="fas fa-info-circle text-amber-500"></i> 單檔最大支援 30MB（支援 .webm / .mp3 / .wav / .m4a）。若會議較長，建議分段每 30 分鐘上傳一次。</p>
                     <p id="selected-file-info" class="hidden mt-4 text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-4 py-1.5 rounded-lg shadow-sm animate-fade-in"></p>
                 </div>
 
@@ -175,15 +239,15 @@
 
                 <!-- 錄音按鈕區 (雙按鈕) -->
                 <div class="mt-4 flex flex-col sm:flex-row justify-center gap-4" id="btn-record-container">
-                    <button id="btn-record" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 group">
+                    <button id="btn-record" type="button" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 group">
                         <i class="fas fa-microphone group-hover:scale-110 transition-transform"></i> 一般麥克風錄音
                     </button>
                     <div class="flex-1 sm:flex-none flex flex-col">
-                        <button id="btn-record-system" class="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-red-500 hover:bg-red-600 text-white rounded-xl font-bold shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 group">
+                        <button id="btn-record-system" type="button" class="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-red-500 hover:bg-red-600 text-white rounded-xl font-bold shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 group">
                             <i class="fab fa-youtube group-hover:scale-110 transition-transform"></i> 擷取分頁 / YouTube 音訊
                         </button>
                         <div class="text-center mt-2.5">
-                            <a href="https://cobalt.meowing.de/" target="_blank" class="text-xs text-slate-500 hover:text-red-600 transition-colors font-bold tracking-wide flex items-center justify-center gap-1">
+                            <a href="https://cobalt.meowing.de/" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-500 hover:text-red-600 transition-colors font-bold tracking-wide flex items-center justify-center gap-1">
                                 <i class="fas fa-external-link-alt"></i> 外部 YouTube 下載工具
                             </a>
                         </div>
@@ -199,7 +263,7 @@
                         </div>
                         正在收音... <span id="record-time" class="font-mono ml-2 text-lg w-14 text-center">00:00</span>
                     </div>
-                    <button id="btn-stop-record" class="px-5 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5">
+                    <button id="btn-stop-record" type="button" class="px-5 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5">
                         <i class="fas fa-stop mr-1"></i> 完成錄音
                     </button>
                 </div>
@@ -230,10 +294,10 @@
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <i class="fas fa-book-open text-slate-400"></i>
                     </div>
-                    <input type="text" id="custom-vocab" placeholder="自訂優先詞庫 (例如：特定人名、醫學專有名詞，以逗號分隔)" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-inner">
+                    <input type="text" id="custom-vocab" placeholder="自訂優先詞庫 (例如：特定人名、醫學專有名詞、法務稽核條款，以逗號分隔)" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-inner">
                 </div>
                 
-                <button id="btn-process-audio" disabled class="w-full py-4 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 disabled:from-slate-300 disabled:to-slate-300 disabled:cursor-not-allowed text-white rounded-xl font-bold shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-base relative overflow-hidden disabled:shadow-none hover:-translate-y-0.5">
+                <button id="btn-process-audio" type="button" disabled class="w-full py-4 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 disabled:from-slate-300 disabled:to-slate-300 disabled:cursor-not-allowed text-white rounded-xl font-bold shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-base relative overflow-hidden disabled:shadow-none hover:-translate-y-0.5">
                     <i class="fas fa-magic"></i> <span id="btn-process-audio-text">開始 AI 語音處理</span>
                 </button>
             </div>
@@ -246,9 +310,9 @@
                     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-3">
                         <h3 class="font-bold text-slate-800 flex items-center gap-2"><i class="fas fa-file-alt text-brand-500"></i> 原文逐字稿 <span id="label-srt-active" class="hidden text-[10px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold shadow-sm">SRT 模式</span></h3>
                         <div class="flex gap-2">
-                            <button id="btn-copy-stt" class="w-9 h-9 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-brand-600 flex items-center justify-center transition-colors border border-slate-200 shadow-sm" title="複製內容"><i class="far fa-copy"></i></button>
-                            <button id="btn-export-srt" class="hidden px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-600 flex items-center justify-center gap-1.5 text-xs font-bold transition-all border border-purple-200 shadow-sm" title="下載 SRT 檔"><i class="fas fa-file-code"></i> 儲存 SRT</button>
-                            <button id="btn-word-stt" class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white flex items-center justify-center gap-2 text-sm font-bold transition-all shadow-sm border border-blue-200" title="匯出帶有排版的 Word 檔"><i class="fas fa-file-word"></i> 儲存 Word</button>
+                            <button id="btn-copy-stt" type="button" class="w-9 h-9 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-brand-600 flex items-center justify-center transition-colors border border-slate-200 shadow-sm" title="複製內容"><i class="far fa-copy"></i></button>
+                            <button id="btn-export-srt" type="button" class="hidden px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-600 flex items-center justify-center gap-1.5 text-xs font-bold transition-all border border-purple-200 shadow-sm" title="下載 SRT 檔"><i class="fas fa-file-code"></i> 儲存 SRT</button>
+                            <button id="btn-word-stt" type="button" class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white flex items-center justify-center gap-2 text-sm font-bold transition-all shadow-sm border border-blue-200" title="匯出帶有排版的 Word 檔"><i class="fas fa-file-word"></i> 儲存 Word</button>
                         </div>
                     </div>
                     
@@ -267,8 +331,8 @@
                     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-3">
                         <h3 class="font-bold text-slate-800 flex items-center gap-2"><i class="fas fa-language text-emerald-500"></i> 翻譯結果</h3>
                         <div class="flex gap-2">
-                            <button id="btn-copy-trans" class="w-9 h-9 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-brand-600 flex items-center justify-center transition-colors border border-slate-200 shadow-sm" title="複製內容"><i class="far fa-copy"></i></button>
-                            <button id="btn-word-trans" class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white flex items-center justify-center gap-2 text-sm font-bold transition-all shadow-sm border border-blue-200" title="匯出帶有排版的 Word 檔"><i class="fas fa-file-word"></i> 儲存 Word</button>
+                            <button id="btn-copy-trans" type="button" class="w-9 h-9 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-brand-600 flex items-center justify-center transition-colors border border-slate-200 shadow-sm" title="複製內容"><i class="far fa-copy"></i></button>
+                            <button id="btn-word-trans" type="button" class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white flex items-center justify-center gap-2 text-sm font-bold transition-all shadow-sm border border-blue-200" title="匯出帶有排版的 Word 檔"><i class="fas fa-file-word"></i> 儲存 Word</button>
                         </div>
                     </div>
                     
@@ -288,15 +352,15 @@
                     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4 relative z-10">
                         <h3 class="font-bold text-white flex items-center gap-2 text-lg"><i class="fas fa-robot text-brand-400 text-xl"></i> AI 智慧助手分析</h3>
                         <div class="flex gap-2">
-                            <button id="btn-copy-ai" class="w-9 h-9 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors border border-slate-600 shadow-sm" title="複製內容"><i class="far fa-copy"></i></button>
-                            <button id="btn-word-ai" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-blue-50 hover:text-white flex items-center gap-2 text-sm font-bold transition-all shadow-sm shadow-blue-900/50 border border-blue-500" title="匯出排版精美的 Word 報告"><i class="fas fa-file-word"></i> 儲存專案報告</button>
+                            <button id="btn-copy-ai" type="button" class="w-9 h-9 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors border border-slate-600 shadow-sm" title="複製內容"><i class="far fa-copy"></i></button>
+                            <button id="btn-word-ai" type="button" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-blue-50 hover:text-white flex items-center gap-2 text-sm font-bold transition-all shadow-sm shadow-blue-900/50 border border-blue-500" title="匯出排版精美的 Word 報告"><i class="fas fa-file-word"></i> 儲存專案報告</button>
                         </div>
                     </div>
                     
                     <div class="flex flex-wrap gap-3 mb-5 relative z-10">
-                        <button id="btn-ai-summary" class="flex-1 min-w-[140px] px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-sm font-bold transition-all border border-slate-600 shadow-sm hover:shadow hover:-translate-y-0.5"><i class="fas fa-list-ul mr-2 text-brand-300"></i> 條列式重點摘要</button>
-                        <button id="btn-ai-action" class="flex-1 min-w-[140px] px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-sm font-bold transition-all border border-slate-600 shadow-sm hover:shadow hover:-translate-y-0.5"><i class="fas fa-check-square mr-2 text-emerald-400"></i> 待辦事項提取</button>
-                        <button id="btn-ai-grammar" class="flex-1 min-w-[140px] px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-sm font-bold transition-all border border-slate-600 shadow-sm hover:shadow hover:-translate-y-0.5"><i class="fas fa-pen-nib mr-2 text-amber-400"></i> 專業文法潤飾</button>
+                        <button id="btn-ai-summary" type="button" class="flex-1 min-w-[140px] px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-sm font-bold transition-all border border-slate-600 shadow-sm hover:shadow hover:-translate-y-0.5"><i class="fas fa-list-ul mr-2 text-brand-300"></i> 條列式重點摘要</button>
+                        <button id="btn-ai-action" type="button" class="flex-1 min-w-[140px] px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-sm font-bold transition-all border border-slate-600 shadow-sm hover:shadow hover:-translate-y-0.5"><i class="fas fa-check-square mr-2 text-emerald-400"></i> 待辦事項提取</button>
+                        <button id="btn-ai-grammar" type="button" class="flex-1 min-w-[140px] px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl text-sm font-bold transition-all border border-slate-600 shadow-sm hover:shadow hover:-translate-y-0.5"><i class="fas fa-pen-nib mr-2 text-amber-400"></i> 專業文法潤飾</button>
                     </div>
                     
                     <div id="ai-assistant-loading" class="hidden items-center justify-center gap-3 py-10 relative z-10">
@@ -343,7 +407,7 @@
                 <h3 class="font-bold text-slate-700 mb-2 flex items-center gap-2"><i class="fas fa-keyboard text-brand-500"></i> 輸入原文</h3>
                 <textarea id="text-input" class="w-full h-40 p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-400 resize-y transition-all shadow-inner" placeholder="請在此輸入要翻譯的文字... (支援多段落)"></textarea>
                 
-                <button id="btn-translate-text" class="w-full mt-5 py-4 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white rounded-xl font-bold shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-base disabled:opacity-70 disabled:cursor-not-allowed hover:-translate-y-0.5">
+                <button id="btn-translate-text" type="button" class="w-full mt-5 py-4 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white rounded-xl font-bold shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-base disabled:opacity-70 disabled:cursor-not-allowed hover:-translate-y-0.5">
                     <i class="fas fa-language text-lg"></i> <span id="btn-translate-text-label">開始智慧翻譯</span>
                 </button>
             </div>
@@ -360,11 +424,11 @@
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-4">
                     <h3 class="font-bold text-slate-800 flex items-center gap-2 text-lg"><i class="fas fa-check-circle text-emerald-500"></i> 翻譯結果</h3>
                     <div class="flex flex-wrap gap-2">
-                        <button id="btn-play-audio" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-slate-100 to-slate-200 hover:from-brand-50 hover:to-brand-100 text-slate-700 hover:text-brand-700 rounded-lg text-sm font-bold transition-all border border-slate-200 shadow-sm disabled:opacity-50">
+                        <button id="btn-play-audio" type="button" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-slate-100 to-slate-200 hover:from-brand-50 hover:to-brand-100 text-slate-700 hover:text-brand-700 rounded-lg text-sm font-bold transition-all border border-slate-200 shadow-sm disabled:opacity-50">
                             <i class="fas fa-volume-up"></i> <span id="btn-play-audio-label">母語高音質朗讀</span>
                         </button>
-                        <button id="btn-copy-text-out" class="w-10 h-10 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-brand-600 flex items-center justify-center transition-colors border border-slate-200 shadow-sm" title="複製"><i class="far fa-copy"></i></button>
-                        <button id="btn-word-text-out" class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white flex items-center justify-center gap-2 text-sm font-bold transition-all shadow-sm border border-blue-200" title="匯出帶有排版的 Word 檔"><i class="fas fa-file-word"></i> 儲存 Word</button>
+                        <button id="btn-copy-text-out" type="button" class="w-10 h-10 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-brand-600 flex items-center justify-center transition-colors border border-slate-200 shadow-sm" title="複製"><i class="far fa-copy"></i></button>
+                        <button id="btn-word-text-out" type="button" class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white flex items-center justify-center gap-2 text-sm font-bold transition-all shadow-sm border border-blue-200" title="匯出帶有排版的 Word 檔"><i class="fas fa-file-word"></i> 儲存 Word</button>
                     </div>
                 </div>
                 
@@ -375,8 +439,8 @@
 
     <footer class="mt-auto py-8 border-t border-slate-200 bg-slate-100 text-center">
         <div class="max-w-6xl mx-auto px-4 flex flex-col items-center gap-2">
-            <img src="https://i.postimg.cc/fT2sQW09/1.png" alt="TONY STUDIO" class="w-8 h-8 object-contain opacity-70 grayscale">
-            <p class="text-xs text-slate-500 font-medium tracking-wide">&copy; 2020 TonyStudio (TONY 楊文澤顧問). All Rights Reserved.</p>
+            <img src="https://i.postimg.cc/fT2sQW09/1.png" onerror="this.src='https://placehold.co/64x64/64748b/ffffff?text=TS'" alt="TONY STUDIO" class="w-8 h-8 object-contain opacity-70 grayscale">
+            <p class="text-xs text-slate-500 font-medium tracking-wide">@2020 TonyStudio (TONY 楊文澤顧問). All Rights Reserved.</p>
         </div>
     </footer>
 
@@ -386,15 +450,15 @@
             <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
                 <h3 class="font-bold text-slate-800 flex items-center gap-2 text-lg"><i class="fas fa-book-reader text-brand-600"></i> 系統操作使用手冊</h3>
                 <div class="flex items-center gap-3">
-                    <button id="btn-word-guide" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow-sm transition-all flex items-center gap-2 hover:-translate-y-0.5"><i class="fas fa-file-word"></i> 下載 Word 手冊</button>
-                    <button id="btn-close-guide" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50"><i class="fas fa-times text-lg"></i></button>
+                    <button id="btn-word-guide" type="button" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow-sm transition-all flex items-center gap-2 hover:-translate-y-0.5"><i class="fas fa-file-word"></i> 下載 Word 手冊</button>
+                    <button id="btn-close-guide" type="button" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50"><i class="fas fa-times text-lg"></i></button>
                 </div>
             </div>
             <div class="p-6 overflow-y-auto custom-scrollbar flex-1 bg-white">
                 <div id="guide-content" class="prose prose-slate max-w-none">
                     <h2 class="text-center text-brand-700 border-b pb-4">TONY STUDIO 企業級 AI 語音與翻譯中心 - 官方操作指南</h2>
-                    <h3 class="text-brand-600"><i class="fas fa-key"></i> 1. 系統初始化 (API 金鑰設定)</h3>
-                    <p>本系統由 Google Gemini 驅動。首次使用請點擊右上角「<strong>API 設定</strong>」，輸入您的專屬 Gemini API Key。若無金鑰，設定視窗內提供 Google 官方免費申請連結。</p>
+                    <h3 class="text-brand-600"><i class="fas fa-key"></i> 1. 系統初始化與雙模型省錢策略</h3>
+                    <p>本系統由 Google Gemini 驅動。首次使用請點擊右上角「<strong>API 設定</strong>」輸入專屬金鑰。您可於主畫面頂部自由切換 <code>gemini-3.8-flash</code>（2026/12/31 前半價優惠）與 <code>gemini-4-hydrogen</code>（支援智慧思考分級 LOW / MEDIUM / HIGH）。</p>
                     <h3 class="text-brand-600"><i class="fab fa-youtube text-red-500"></i> 2. 擷取 YouTube / 線上會議音訊 (殺手級功能)</h3>
                     <ul>
                         <li>點擊紅色的「<strong>擷取分頁 / YouTube 音訊</strong>」按鈕。</li>
@@ -406,15 +470,14 @@
                     <h3 class="text-brand-600"><i class="fas fa-file-word text-blue-600"></i> 4. 匯出完美排版的 Word 報告</h3>
                     <p>每個文字區塊的右上角都有「<strong>儲存 Word</strong>」按鈕。點擊後，系統會將畫面上的粗體、顏色、段落等富文本格式，<strong>100% 完美轉換為 Word 檔案</strong>，省去人工重新排版的時間。</p>
                     <h3 class="text-brand-600"><i class="fas fa-volume-up text-emerald-600"></i> 5. 11 國智慧翻譯與母語朗讀</h3>
-                    <p>切換至「智慧文字翻譯」分頁，輸入文字並選擇 11 國語言與語氣，AI 將進行在地化翻譯。點擊「<strong>母語高音質朗讀</strong>」，系統將呼叫最新官方引擎發出流暢的當地母語發音。</p>
-                    <h3 class="text-brand-600"><i class="fas fa-cloud text-blue-500"></i> 6. Google 登入與雲端專案庫</h3>
-                    <p>點擊右上角登入 Google 帳號。處理完的專案可點擊「<strong>雲端存檔</strong>」，系統會將您的<strong>原始錄音檔與所有文字</strong>安全儲存至 Firebase 雲端。即使更換電腦，點擊「雲端專案庫」也能一秒恢復所有進度！</p>
+                    <p>切換至「智慧文字翻譯」分頁，輸入文字並選擇 11 國語言與語氣，AI 將進行在地化翻譯。點擊「<strong>母語高音質朗讀</strong>」，系統將呼叫官方語音引擎發出流暢發音。</p>
+                    <h3 class="text-brand-600"><i class="fas fa-cloud text-blue-500"></i> 6. 本機備份與雲端專案庫</h3>
+                    <p>處理完的專案可點擊「<strong>本機備份</strong>」完整封裝音檔與文字，或登入 Google 帳號點擊「<strong>雲端存檔</strong>」同步至 Firebase。</p>
                     <h3 class="text-red-600 border-t pt-5 mt-5"><i class="fas fa-exclamation-triangle"></i> 7. 系統限制與防呆機制說明 (必看)</h3>
                     <div class="bg-red-50 p-5 rounded-xl border border-red-200 text-sm shadow-inner">
                         <ul class="mb-0 space-y-3 text-slate-700">
-                            <li><strong class="text-red-700">上傳大小嚴格阻擋 (最大 30MB)：</strong>受限於 Google API 傳輸限制，單次上傳的音檔<strong>不可超過 30MB</strong>。若上傳超過此大小，系統會主動亮紅燈阻擋，請您先於本機端將檔案裁切後再上傳。</li>
-                            <li><strong class="text-red-700">錄音 30 分鐘自動安全存檔：</strong>雖然 AI 能聽完極長的錄音，但每次「生成文字」的上限約為 6,000 之中文字。為了防止長度超載導致逐字稿結尾被強制截斷，本系統內建<strong>「30分鐘自動保護機制」</strong>。只要錄音滿 30 分鐘，系統會自動切斷並保存音檔，並跳出黃色提醒視窗。</li>
-                            <li><strong class="text-brand-700"><i class="fas fa-lightbulb text-amber-500 mr-1"></i> TONY 顧問最佳實踐：</strong>遇到長篇會議時，請放心讓系統錄音。當跳出「30 分鐘已保護」的提示視窗時，請先點擊「開始 AI 語音處理」並存檔，將這半小時的紀錄確保無誤後，再按一次錄音鍵繼續下一段。這能 100% 確保您的會議內容不遺失，且 AI 分析精準度最高！</li>
+                            <li><strong class="text-red-700">上傳大小上限 (最大 30MB)：</strong>單次上傳的音檔上限為 <strong>30MB</strong>（支援 .webm / .mp3 / .wav / .m4a）。若超過此大小且為未壓縮格式，系統會嘗試本機降頻；若已為高壓縮格式，請先裁切分段上傳。</li>
+                            <li><strong class="text-red-700">錄音 30 分鐘自動安全存檔：</strong>只要錄音滿 30 分鐘，系統會自動切斷並保存音檔，確保資料安全不遺失。</li>
                         </ul>
                     </div>
                 </div>
@@ -426,7 +489,7 @@
         <div id="modal-apikey-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden scale-95 transition-transform duration-300 flex flex-col">
             <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
                 <h3 class="font-bold text-slate-800 flex items-center gap-2 text-lg"><i class="fas fa-key text-slate-600"></i> Gemini API 金鑰設定</h3>
-                <button id="btn-close-modal" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50"><i class="fas fa-times text-lg"></i></button>
+                <button id="btn-close-modal" type="button" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50"><i class="fas fa-times text-lg"></i></button>
             </div>
             <div class="p-6 bg-white">
                 <p class="text-sm text-slate-600 mb-4">系統需要您的 Gemini API 金鑰才能運作。您的金鑰僅儲存於本機瀏覽器，不會外洩。</p>
@@ -435,8 +498,8 @@
                     <input type="password" id="input-api-key" placeholder="AIzaSy..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-inner">
                 </div>
                 <div class="flex flex-col gap-3">
-                    <button id="btn-save-key" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2">儲存並驗證</button>
-                    <a href="https://aistudio.google.com/app/apikey" target="_blank" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl font-bold transition-all flex items-center justify-center gap-2 text-sm"><i class="fas fa-external-link-alt"></i> 免費申請 Google API 金鑰</a>
+                    <button id="btn-save-key" type="button" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2">儲存並驗證</button>
+                    <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl font-bold transition-all flex items-center justify-center gap-2 text-sm"><i class="fas fa-external-link-alt"></i> 免費申請 Google API 金鑰</a>
                 </div>
             </div>
         </div>
@@ -446,11 +509,11 @@
         <div id="modal-creator-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]">
             <div class="bg-brand-50 px-6 py-4 border-b border-brand-100 flex justify-between items-center shrink-0">
                 <h3 class="font-bold text-brand-800 flex items-center gap-2 text-lg"><i class="fas fa-id-card text-brand-600"></i> 創作者簡介</h3>
-                <button id="btn-close-creator" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50"><i class="fas fa-times text-lg"></i></button>
+                <button id="btn-close-creator" type="button" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50"><i class="fas fa-times text-lg"></i></button>
             </div>
             <div class="p-6 overflow-y-auto flex-1 bg-white custom-scrollbar flex flex-col md:flex-row gap-6">
                 <div class="md:w-1/3 flex flex-col items-center text-center">
-                    <img src="https://i.postimg.cc/Gh8Zt7SX/S_56844323.jpg" alt="TONY 顧問" class="w-40 h-40 object-cover rounded-full border-4 border-brand-100 shadow-lg mb-4">
+                    <img src="https://i.postimg.cc/Gh8Zt7SX/S_56844323.jpg" onerror="this.src='https://placehold.co/160x160/0284c7/ffffff?text=TONY'" alt="TONY 顧問" class="w-40 h-40 object-cover rounded-full border-4 border-brand-100 shadow-lg mb-4">
                     <h2 class="text-xl font-bold text-slate-800">TONY 楊文澤 老師</h2>
                     <p class="text-sm text-brand-600 font-bold mb-1">資深數位行銷科技顧問</p>
                     <p class="text-sm text-slate-500 font-medium">生成式 AI 創作者 / 創業導師</p>
@@ -490,12 +553,12 @@
         <div id="modal-record-limit-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden scale-95 transition-transform duration-300 flex flex-col">
             <div class="bg-amber-50 px-6 py-4 border-b border-amber-100 flex justify-between items-center shrink-0">
                 <h3 class="font-bold text-amber-800 flex items-center gap-2 text-lg"><i class="fas fa-shield-alt text-amber-500"></i> 系統安全防護啟動</h3>
-                <button id="btn-close-record-limit" class="text-amber-600 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-amber-100"><i class="fas fa-times text-lg"></i></button>
+                <button id="btn-close-record-limit" type="button" class="text-amber-600 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-amber-100"><i class="fas fa-times text-lg"></i></button>
             </div>
             <div class="p-6 bg-white text-center">
                 <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4"><i class="fas fa-clock"></i></div>
                 <h4 class="text-xl font-bold text-slate-800 mb-2">已達到 30 分鐘錄音上限</h4>
-                <p class="text-slate-600 mb-6 text-sm">為了確保 AI 產出的逐字稿不會因為過長而被截斷，系統已自動將您前 30 分鐘的錄音安全保存。<br><br>請先點擊「開始 AI 處理」完成此段落，再重新開啟錄音繼續下一段。</p>
+                <p class="text-slate-600 mb-6 text-sm">為了確保音檔穩定與後續處理不遺失，系統已自動將您前 30 分鐘的錄音安全保存。<br><br>請先點擊「本機備份」或「開始 AI 語音處理」，完成保存後再繼續下一段錄音。</p>
             </div>
         </div>
     </div>
@@ -504,12 +567,12 @@
         <div id="modal-save-options-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden scale-95 transition-transform duration-300 flex flex-col">
             <div class="bg-blue-50 px-6 py-4 border-b border-blue-100 flex justify-between items-center shrink-0">
                 <h3 class="font-bold text-blue-800 flex items-center gap-2 text-lg"><i class="fas fa-save text-blue-500"></i> 儲存雲端專案</h3>
-                <button id="btn-close-save-options" class="text-blue-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-blue-100"><i class="fas fa-times text-lg"></i></button>
+                <button id="btn-close-save-options" type="button" class="text-blue-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-blue-100"><i class="fas fa-times text-lg"></i></button>
             </div>
             <div class="p-6 bg-white flex flex-col gap-3">
                 <p class="text-sm text-slate-600 mb-2 text-center">您正在編輯一個已存在的雲端專案，請問要如何儲存？</p>
-                <button id="btn-save-overwrite" class="w-full py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"><i class="fas fa-file-import"></i> 覆蓋原專案 (Update)</button>
-                <button id="btn-save-new" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"><i class="fas fa-copy"></i> 另存為新專案 (Save As)</button>
+                <button id="btn-save-overwrite" type="button" class="w-full py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"><i class="fas fa-file-import"></i> 覆蓋原專案 (Update)</button>
+                <button id="btn-save-new" type="button" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"><i class="fas fa-copy"></i> 另存為新專案 (Save As)</button>
             </div>
         </div>
     </div>
@@ -518,7 +581,7 @@
         <div id="modal-cloud-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden scale-95 transition-transform duration-300 flex flex-col max-h-[85vh]">
             <div class="bg-slate-50 px-6 py-4 border-b border-slate-100 flex justify-between items-center shrink-0">
                 <h3 class="font-bold text-slate-800 flex items-center gap-2 text-lg"><i class="fas fa-cloud text-blue-500"></i> 雲端專案庫 (Firestore + Storage)</h3>
-                <button id="btn-close-cloud-modal" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50"><i class="fas fa-times text-lg"></i></button>
+                <button id="btn-close-cloud-modal" type="button" class="text-slate-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50"><i class="fas fa-times text-lg"></i></button>
             </div>
             <div class="p-6 overflow-y-auto flex-1 bg-slate-50/50" id="cloud-projects-list">
                 <!-- 專案列表動態生成於此 -->
@@ -526,8 +589,9 @@
         </div>
     </div>
 
+    <!-- ================= Firebase 模組初始化 ================= -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, addDoc, updateDoc, deleteDoc, collection, getDocs, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
@@ -543,7 +607,8 @@
         };
         
         try {
-            const app = initializeApp(firebaseConfig);
+            // 防止沙盒熱重載時重複初始化 Firebase App
+            const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
             const db = getFirestore(app);
             const auth = getAuth(app);
             const storage = getStorage(app);
@@ -567,56 +632,88 @@
                 const provider = new GoogleAuthProvider();
                 try {
                     await signInWithPopup(auth, provider);
-                    if(window.showToast) window.showToast('Google 帳號登入成功！', 'success');
+                    if (window.showToast) window.showToast('Google 帳號登入成功！', 'success');
                 } catch (error) {
-                    if(window.showToast) window.showToast('登入失敗: ' + error.message, 'error');
+                    if (window.showToast) window.showToast('登入失敗: ' + error.message, 'error');
                 }
             };
             
             window.logoutGoogle = async () => {
                 try {
                     await signOut(auth);
-                    if(window.showToast) window.showToast('已安全登出', 'success');
+                    if (window.showToast) window.showToast('已安全登出', 'success');
                     setTimeout(() => window.location.reload(), 1000); 
                 } catch (error) {
-                    if(window.showToast) window.showToast('登出失敗', 'error');
+                    if (window.showToast) window.showToast('登出失敗', 'error');
                 }
             };
 
             onAuthStateChanged(auth, (user) => {
                 window.currentUser = user;
                 window.firebaseReady = true;
-                if(window.updateAuthUI) window.updateAuthUI(user);
+                if (window.updateAuthUI) window.updateAuthUI(user);
             });
-
-        } catch(e) { console.error("Firebase 初始化失敗:", e); }
+        } catch (e) {
+            console.error("Firebase 初始化失敗:", e);
+        }
     </script>
 
+    <!-- ================= 主應用程式腳本 ================= -->
     <script>
-        // 【AI 模型集中控制中心】 
+        // 【AI 模型與計費集中控制中心】
         const MODELS = {
-            TEXT_AND_TRANSLATE: "gemini-4-hydrogen",    
-            STT_TRANSCRIBE: "gemini-3.5-transcribe",   
-            TTS_VOICE: "gemini-2.5-flash-preview-tts"  
+            FLASH_38: "gemini-3.8-flash",
+            HYDROGEN_4: "gemini-4-hydrogen",
+            TTS_VOICE: "gemini-2.5-flash-preview-tts" // 專供 AUDIO 語音合成輸出使用
         };
 
+        const USD_TO_TWD = 32.5;
+        const MODEL_PRICING_PER_1M = {
+            "gemini-3.8-flash": { inputUSD: 0.75, outputAndThoughtUSD: 3.75 },
+            "gemini-4-hydrogen": { inputUSD: 1.50, outputAndThoughtUSD: 7.50 }
+        };
+
+        const TOKEN_LIMITS = {
+            SHORT: 8192,      // 輕量對話／短回覆
+            STANDARD: 16384,  // 結構化資料萃取／一般任務
+            LONG_JSON: 32768  // 長篇結構化 JSON 報告
+        };
+
+        const MAX_FILE_SIZE_BYTES = 30 * 1024 * 1024; // 單檔 30MB 上限
+
         let currentApiKey = localStorage.getItem('gemini_api_key') || '';
+        let selectedModel = localStorage.getItem('gemini_selected_model') || MODELS.FLASH_38;
+        if (!MODEL_PRICING_PER_1M[selectedModel]) selectedModel = MODELS.FLASH_38;
+
+        let selectedThinkingLevel = localStorage.getItem('gemini_thinking_level') || 'AUTO';
+        if (!['AUTO', 'LOW', 'MEDIUM', 'HIGH'].includes(selectedThinkingLevel)) selectedThinkingLevel = 'AUTO';
+
+        // 本工作階段累計 Token 與費用狀態
+        let sessionUsage = {
+            promptTokens: 0,
+            thoughtsTokens: 0,
+            candidatesTokens: 0,
+            totalCostTWD: 0
+        };
+
         let currentCloudProjectId = null; 
         let mediaRecorder = null; 
         let audioChunks = []; 
         let audioBlob = null; 
         let audioBase64 = null;
         let isRecording = false; 
-        let recordTimerInterval; 
+        let recordTimerInterval = null; 
         let recordSeconds = 0;
+        let listenersInitialized = false;
 
         document.addEventListener('DOMContentLoaded', () => { 
+            initModelAndThinkingUI();
             updateApiKeyUI();
             setupSafeEventListeners();
         });
 
         // ==========================================
-        // UI 狀態控制
+        // UI 狀態控制與通用彈窗管理
         // ==========================================
         window.updateAuthUI = function(user) {
             const btnLogin = document.getElementById('btn-google-login');
@@ -625,28 +722,43 @@
             const userName = document.getElementById('user-name');
             
             if (user && !user.isAnonymous) {
-                if(btnLogin) btnLogin.classList.add('hidden');
-                if(profileUi) { profileUi.classList.remove('hidden'); profileUi.classList.add('flex'); }
-                if(avatar) avatar.src = user.photoURL || 'https://i.postimg.cc/fT2sQW09/1.png';
-                if(userName) userName.textContent = user.displayName ? user.displayName.split(' ')[0] : 'User';
+                if (btnLogin) btnLogin.classList.add('hidden');
+                if (profileUi) {
+                    profileUi.classList.remove('hidden');
+                    profileUi.classList.add('flex');
+                }
+                if (avatar) avatar.src = user.photoURL || 'https://i.postimg.cc/fT2sQW09/1.png';
+                if (userName) userName.textContent = user.displayName ? user.displayName.split(' ')[0] : 'User';
             } else {
-                if(btnLogin) btnLogin.classList.remove('hidden');
-                if(profileUi) { profileUi.classList.add('hidden'); profileUi.classList.remove('flex'); }
+                if (btnLogin) btnLogin.classList.remove('hidden');
+                if (profileUi) {
+                    profileUi.classList.add('hidden');
+                    profileUi.classList.remove('flex');
+                }
             }
         };
 
         window.showToast = function(message, type = 'info') {
             const container = document.getElementById('toast-container'); 
-            if(!container) return;
+            if (!container) return;
             const toast = document.createElement('div');
-            const icon = type === 'success' ? 'fa-check-circle text-emerald-500' : type === 'error' ? 'fa-exclamation-circle text-red-500' : type === 'warning' ? 'fa-exclamation-triangle text-amber-500' : 'fa-info-circle text-brand-500';
-            const border = type === 'success' ? 'border-emerald-500' : type === 'error' ? 'border-red-500' : type === 'warning' ? 'border-amber-500' : 'border-brand-500';
-            toast.className = `toast bg-white px-5 py-3.5 rounded-xl shadow-xl border-l-4 ${border} flex items-center gap-3 min-w-[280px]`; 
-            toast.innerHTML = `<i class="fas ${icon} text-xl"></i><span class="text-sm font-bold text-slate-700">${message}</span>`;
+            const icon = type === 'success' ? 'fa-check-circle text-emerald-500'
+                       : type === 'error' ? 'fa-exclamation-circle text-red-500'
+                       : type === 'warning' ? 'fa-exclamation-triangle text-amber-500'
+                       : 'fa-info-circle text-brand-500';
+            const border = type === 'success' ? 'border-emerald-500'
+                         : type === 'error' ? 'border-red-500'
+                         : type === 'warning' ? 'border-amber-500'
+                         : 'border-brand-500';
+            toast.className = `toast bg-white px-5 py-3.5 rounded-xl shadow-xl border-l-4 ${border} flex items-center gap-3 min-w-[280px] max-w-md pointer-events-auto`; 
+            toast.innerHTML = `<i class="fas ${icon} text-xl shrink-0"></i><span class="text-sm font-bold text-slate-700 leading-snug">${escapeHtmlSafe(message)}</span>`;
             container.appendChild(toast); 
             setTimeout(() => toast.classList.add('show'), 10);
-            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 4000);
-        }
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 4200);
+        };
 
         function switchTab(tab) {
             const btnStt = document.getElementById('tab-btn-stt'); 
@@ -657,11 +769,15 @@
             const inactiveClass = 'flex-1 py-3 text-sm font-bold tab-inactive rounded-lg transition-all duration-300 flex justify-center items-center gap-2';
             
             if (tab === 'stt') {
-                btnStt.className = activeClass; btnTrans.className = inactiveClass;
-                tStt.style.display = 'block'; tTrans.style.display = 'none';
+                if (btnStt) btnStt.className = activeClass;
+                if (btnTrans) btnTrans.className = inactiveClass;
+                if (tStt) tStt.style.display = 'block';
+                if (tTrans) tTrans.style.display = 'none';
             } else {
-                btnTrans.className = activeClass; btnStt.className = inactiveClass;
-                tTrans.style.display = 'block'; tStt.style.display = 'none';
+                if (btnTrans) btnTrans.className = activeClass;
+                if (btnStt) btnStt.className = inactiveClass;
+                if (tTrans) tTrans.style.display = 'block';
+                if (tStt) tStt.style.display = 'none';
             }
         }
 
@@ -671,88 +787,295 @@
             if (!m || !c) return;
             if (m.classList.contains('hidden')) { 
                 m.classList.remove('hidden'); 
-                setTimeout(() => { m.classList.remove('opacity-0'); c.classList.remove('scale-95'); }, 10); 
+                setTimeout(() => {
+                    m.classList.remove('opacity-0');
+                    c.classList.remove('scale-95');
+                }, 10); 
             } else { 
-                m.classList.add('opacity-0'); c.classList.add('scale-95'); 
+                m.classList.add('opacity-0');
+                c.classList.add('scale-95'); 
                 setTimeout(() => m.classList.add('hidden'), 300); 
             }
         }
 
         function updateApiKeyUI() {
             const ind = document.getElementById('api-status-indicator');
-            if(ind) ind.className = currentApiKey ? "w-3 h-3 rounded-full bg-emerald-500 absolute -top-1 -right-1 border-2 border-white shadow-[0_0_8px_rgba(16,185,129,0.6)]" : "w-3 h-3 rounded-full bg-red-500 absolute -top-1 -right-1 border-2 border-white shadow-[0_0_8px_rgba(239,68,68,0.6)]";
-        }
-
-        // ==========================================
-        // 核心壓縮引擎 (降頻至 16kHz WAV)
-        // ==========================================
-        async function compressAudio(file, targetSampleRate = 16000) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = async (e) => {
-                    try {
-                        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                        const audioBuffer = await audioContext.decodeAudioData(e.target.result);
-                        const offlineContext = new OfflineAudioContext(1, audioBuffer.duration * targetSampleRate, targetSampleRate);
-                        const source = offlineContext.createBufferSource();
-                        source.buffer = audioBuffer;
-                        source.connect(offlineContext.destination);
-                        source.start(0);
-                        const renderedBuffer = await offlineContext.startRendering();
-                        const wavBlob = audioBufferToWav(renderedBuffer);
-                        const newFileName = "compressed_" + file.name.replace(/\.[^/.]+$/, ".wav");
-                        resolve(new File([wavBlob], newFileName, { type: "audio/wav" }));
-                    } catch (err) { reject(err); }
-                };
-                reader.onerror = reject;
-                reader.readAsArrayBuffer(file);
-            });
-        }
-
-        function audioBufferToWav(buffer) {
-            const numOfChan = buffer.numberOfChannels, length = buffer.length * numOfChan * 2 + 44;
-            const out = new DataView(new ArrayBuffer(length));
-            let pos = 0;
-            const writeString = (str) => { for (let i = 0; i < str.length; i++) out.setUint8(pos + i, str.charCodeAt(i)); pos += str.length; };
-            const writeUint16 = (data) => { out.setUint16(pos, data, true); pos += 2; };
-            const writeUint32 = (data) => { out.setUint32(pos, data, true); pos += 4; };
-            writeString('RIFF'); writeUint32(length - 8); writeString('WAVE');
-            writeString('fmt '); writeUint32(16); writeUint16(1); writeUint16(numOfChan);
-            writeUint32(buffer.sampleRate); writeUint32(buffer.sampleRate * 2 * numOfChan);
-            writeUint16(numOfChan * 2); writeUint16(16); writeString('data'); writeUint32(length - pos - 4);
-            const channels = [];
-            for (let i = 0; i < numOfChan; i++) channels.push(buffer.getChannelData(i));
-            let offset = 0;
-            while (pos < length) {
-                for (let i = 0; i < numOfChan; i++) {
-                    let sample = Math.max(-1, Math.min(1, channels[i][offset]));
-                    sample = (0.5 + sample < 0 ? sample * 32768 : sample * 32767) | 0;
-                    out.setInt16(pos, sample, true); pos += 2;
-                }
-                offset++;
+            if (ind) {
+                ind.className = currentApiKey
+                    ? "w-3 h-3 rounded-full bg-emerald-500 absolute -top-1 -right-1 border-2 border-white shadow-[0_0_8px_rgba(16,185,129,0.6)]"
+                    : "w-3 h-3 rounded-full bg-red-500 absolute -top-1 -right-1 border-2 border-white shadow-[0_0_8px_rgba(239,68,68,0.6)]";
             }
-            return new Blob([out], { type: "audio/wav" });
         }
 
         // ==========================================
-        // 企業級容錯解析：Self-Healing JSON
+        // 模型選擇、思考智慧分級、Token 計費與透明診斷核心
         // ==========================================
-        function extractAndParseJSON(rawText) {
-            if (!rawText) return null;
+        function getSelectedModel() {
+            const el = document.getElementById('select-gemini-model');
+            return (el && MODEL_PRICING_PER_1M[el.value]) ? el.value : selectedModel;
+        }
+
+        function getSelectedThinkingMode() {
+            const el = document.getElementById('select-thinking-level');
+            return (el && ['AUTO', 'LOW', 'MEDIUM', 'HIGH'].includes(el.value)) ? el.value : selectedThinkingLevel;
+        }
+
+        function initModelAndThinkingUI() {
+            const modelEl = document.getElementById('select-gemini-model');
+            const thinkingEl = document.getElementById('select-thinking-level');
+            if (modelEl) modelEl.value = selectedModel;
+            if (thinkingEl) thinkingEl.value = selectedThinkingLevel;
+            syncModelAndThinkingBadges();
+        }
+
+        function syncModelAndThinkingBadges() {
+            const model = getSelectedModel();
+            const rateBadge = document.getElementById('model-rate-badge');
+            const compatBadge = document.getElementById('thinking-compat-badge');
+            const thinkingSelect = document.getElementById('select-thinking-level');
+
+            if (rateBadge) {
+                if (model === MODELS.FLASH_38) {
+                    rateBadge.textContent = '優惠價：輸入 $0.75 / 思考+輸出 $3.75 (每 1M)';
+                    rateBadge.className = 'text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200';
+                } else {
+                    rateBadge.textContent = '標準價：輸入 $1.50 / 思考+輸出 $7.50 (每 1M)';
+                    rateBadge.className = 'text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200';
+                }
+            }
+
+            if (compatBadge && thinkingSelect) {
+                if (model === MODELS.HYDROGEN_4) {
+                    compatBadge.textContent = '4-hydrogen 已啟用 thinkingLevel 控制';
+                    compatBadge.className = 'text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200';
+                    thinkingSelect.classList.remove('opacity-60');
+                } else {
+                    compatBadge.textContent = '3.8-flash 自動略過 thinkingConfig 參數';
+                    compatBadge.className = 'text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded';
+                    thinkingSelect.classList.add('opacity-60');
+                }
+            }
+        }
+
+        /**
+         * 智慧思考層級決策器 (僅回傳合法的 LOW | MEDIUM | HIGH，絕不使用 MINIMAL 或 thinkingBudget)
+         */
+        function resolveThinkingLevel(taskCategory = 'LIGHT', contextText = '') {
+            const mode = getSelectedThinkingMode();
+            if (mode === 'LOW' || mode === 'MEDIUM' || mode === 'HIGH') {
+                return mode;
+            }
+            const highRiskPattern = /(稽核|法務|合約審查|法律責任|訴訟|合規審查|跨表推理|跨表比對|財務查核|盡職調查|due\s*diligence|compliance\s*audit|legal\s*review)/i;
+            if (taskCategory === 'AUDIT' || (contextText && highRiskPattern.test(contextText))) {
+                return 'HIGH';
+            }
+            if (taskCategory === 'REPORT') {
+                return 'MEDIUM';
+            }
+            return 'LOW';
+        }
+
+        /**
+         * 組裝嚴格相容的 generationConfig（僅在 gemini-4-hydrogen 時注入 thinkingConfig）
+         */
+        function buildGenerationConfig({ model, taskCategory = 'LIGHT', contextText = '', maxOutputTokens = TOKEN_LIMITS.STANDARD, temperature = 0.2, responseMimeType = null }) {
+            const config = {
+                temperature,
+                maxOutputTokens
+            };
+            if (responseMimeType) {
+                config.responseMimeType = responseMimeType;
+            }
+            let appliedThinkingLevel = null;
+            if (model === MODELS.HYDROGEN_4) {
+                appliedThinkingLevel = resolveThinkingLevel(taskCategory, contextText);
+                config.thinkingConfig = {
+                    thinkingLevel: appliedThinkingLevel
+                };
+            }
+            return { config, appliedThinkingLevel };
+        }
+
+        /**
+         * 過濾 part.thought === true 的思考區塊，只拼接真正的輸出文字
+         */
+        function extractCleanOutputText(apiData) {
+            const parts = apiData?.candidates?.[0]?.content?.parts;
+            if (!Array.isArray(parts)) return '';
+            return parts
+                .filter(part => part && part.thought !== true && typeof part.text === 'string')
+                .map(part => part.text)
+                .join('');
+        }
+
+        /**
+         * 讀取 usageMetadata 並即時更新本次與累計台幣費用監控條
+         */
+        function recordAndRenderUsage(model, usageMetadata) {
+            const usage = usageMetadata || {};
+            const promptTokens = Number(usage.promptTokenCount || 0);
+            const thoughtsTokens = Number(usage.thoughtsTokenCount || 0);
+            const candidatesTokens = Number(usage.candidatesTokenCount || 0);
+
+            const pricing = MODEL_PRICING_PER_1M[model] || MODEL_PRICING_PER_1M[MODELS.HYDROGEN_4];
+            const costUSD = (promptTokens / 1_000_000) * pricing.inputUSD +
+                            ((thoughtsTokens + candidatesTokens) / 1_000_000) * pricing.outputAndThoughtUSD;
+            const costTWD = costUSD * USD_TO_TWD;
+
+            sessionUsage.promptTokens += promptTokens;
+            sessionUsage.thoughtsTokens += thoughtsTokens;
+            sessionUsage.candidatesTokens += candidatesTokens;
+            sessionUsage.totalCostTWD += costTWD;
+
+            const setTxt = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            setTxt('last-prompt-tokens', promptTokens.toLocaleString());
+            setTxt('last-thought-tokens', thoughtsTokens.toLocaleString());
+            setTxt('last-output-tokens', candidatesTokens.toLocaleString());
+            setTxt('last-cost-twd', `NT$ ${costTWD.toFixed(4)}`);
+
+            setTxt('total-prompt-tokens', sessionUsage.promptTokens.toLocaleString());
+            setTxt('total-thought-tokens', sessionUsage.thoughtsTokens.toLocaleString());
+            setTxt('total-output-tokens', sessionUsage.candidatesTokens.toLocaleString());
+            setTxt('total-cost-twd', `NT$ ${sessionUsage.totalCostTWD.toFixed(4)}`);
+        }
+
+        function resetSessionTokenStats() {
+            sessionUsage = { promptTokens: 0, thoughtsTokens: 0, candidatesTokens: 0, totalCostTWD: 0 };
+            ['last-prompt-tokens', 'last-thought-tokens', 'last-output-tokens', 'total-prompt-tokens', 'total-thought-tokens', 'total-output-tokens'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = '0';
+            });
+            ['last-cost-twd', 'total-cost-twd'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = 'NT$ 0.0000';
+            });
+            window.showToast('已歸零本工作階段 Token 與台幣費用統計', 'info');
+        }
+
+        function escapeHtmlSafe(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        /**
+         * 產生透明診斷面板 HTML (針對 MAX_TOKENS 截斷或 JSON 解析失敗，絕不在背景自動重試)
+         */
+        function buildDiagnosticHtml({ model, appliedThinkingLevel, finishReason, parseError = null, usageMetadata = null, rawPreview = '', darkTheme = false }) {
+            const usageObj = {
+                promptTokenCount: usageMetadata?.promptTokenCount ?? 0,
+                thoughtsTokenCount: usageMetadata?.thoughtsTokenCount ?? 0,
+                candidatesTokenCount: usageMetadata?.candidatesTokenCount ?? 0,
+                totalTokenCount: usageMetadata?.totalTokenCount ?? 0
+            };
+            const wrapCls = darkTheme
+                ? 'bg-red-950/60 border border-red-500/50 text-red-100 p-4 rounded-xl my-3 not-prose text-xs space-y-2'
+                : 'bg-red-50 border border-red-300 text-slate-800 p-4 rounded-xl my-3 not-prose text-xs space-y-2';
+            const preCls = darkTheme
+                ? 'bg-slate-950/80 text-slate-200 p-3 rounded-lg overflow-x-auto font-mono text-[11px] border border-slate-700'
+                : 'bg-white text-slate-700 p-3 rounded-lg overflow-x-auto font-mono text-[11px] border border-red-200';
+
+            return `
+                <div class="${wrapCls}">
+                    <div class="font-bold text-sm flex items-center gap-2 ${darkTheme ? 'text-red-300' : 'text-red-700'}">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>API 透明診斷報告（已停止自動重試，避免重複扣費）</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono">
+                        <div><strong>模型:</strong> ${escapeHtmlSafe(model)}${appliedThinkingLevel ? ` (thinkingLevel: ${escapeHtmlSafe(appliedThinkingLevel)})` : ''}</div>
+                        <div><strong>finishReason:</strong> <span class="px-1.5 py-0.5 rounded bg-red-500/20 font-bold">${escapeHtmlSafe(finishReason || 'UNKNOWN')}</span></div>
+                        <div><strong>parse_error:</strong> ${escapeHtmlSafe(parseError || '無')}</div>
+                    </div>
+                    <div>
+                        <div class="font-bold mb-1">usageMetadata 明細：</div>
+                        <pre class="${preCls}">${escapeHtmlSafe(JSON.stringify(usageObj, null, 2))}</pre>
+                    </div>
+                    ${rawPreview ? `
+                    <details class="pt-1">
+                        <summary class="cursor-pointer font-bold underline">檢視模型目前已產出的原始文字片段</summary>
+                        <pre class="${preCls} mt-2 whitespace-pre-wrap">${escapeHtmlSafe(rawPreview)}</pre>
+                    </details>` : ''}
+                </div>
+            `;
+        }
+
+        /**
+         * 統一 Gemini API 請求管道（單次請求、動態模型 URL、智慧 thinkingLevel、過濾 thought、即時算錢）
+         */
+        async function callGeminiAPI({ apiKey = currentApiKey, model = null, contents, systemInstruction = null, taskCategory = 'LIGHT', contextText = '', maxOutputTokens = TOKEN_LIMITS.STANDARD, temperature = 0.2, responseMimeType = null }) {
+            const targetModel = model || getSelectedModel();
+            const { config: generationConfig, appliedThinkingLevel } = buildGenerationConfig({
+                model: targetModel,
+                taskCategory,
+                contextText,
+                maxOutputTokens,
+                temperature,
+                responseMimeType
+            });
+
+            const payload = {
+                contents,
+                generationConfig
+            };
+            if (systemInstruction) {
+                payload.systemInstruction = systemInstruction;
+            }
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await res.json().catch(() => ({}));
+            if (data?.usageMetadata) {
+                recordAndRenderUsage(targetModel, data.usageMetadata);
+            }
+
+            if (!res.ok) {
+                throw new Error(data?.error?.message || `HTTP ${res.status}`);
+            }
+
+            const finishReason = data?.candidates?.[0]?.finishReason || 'STOP';
+            const text = extractCleanOutputText(data);
+
+            return {
+                model: targetModel,
+                appliedThinkingLevel,
+                finishReason,
+                text,
+                usageMetadata: data?.usageMetadata || {},
+                rawData: data
+            };
+        }
+
+        // ==========================================
+        // 企業級容錯解析：Self-Healing JSON (附帶 parse_error 診斷回傳)
+        // ==========================================
+        function parseJSONWithDiagnostics(rawText) {
+            if (!rawText || !rawText.trim()) {
+                return { data: null, parseError: 'Empty response text (模型未回傳有效輸出文字)' };
+            }
+            const fenceJsonRegex = new RegExp('\x60\x60\x60json\\s*', 'gi');
+            const fenceAnyRegex = new RegExp('\x60\x60\x60\\s*', 'g');
+            const cleanText = rawText.replace(fenceJsonRegex, '').replace(fenceAnyRegex, '').trim();
+
             try {
-                // 1. 去除常見的 Markdown Code Block 標記符號
-                let cleanText = rawText.replace(/```json\n?/gi, '').replace(/```\n?/g, '').trim();
-                
-                // 2. 利用正則與索引，精準鎖定結構邊界
                 const firstBrace = cleanText.indexOf('{');
                 const lastBrace = cleanText.lastIndexOf('}');
                 const firstBracket = cleanText.indexOf('[');
                 const lastBracket = cleanText.lastIndexOf(']');
-                
+
                 let start = -1;
                 let end = -1;
-                
-                // 判斷是 Object 還是 Array
+
                 if (firstBrace !== -1 && (firstBracket === -1 || firstBrace < firstBracket)) {
                     start = firstBrace;
                     end = lastBrace;
@@ -760,36 +1083,60 @@
                     start = firstBracket;
                     end = lastBracket;
                 }
-                
-                // 3. 提取核心 JSON 內容並嘗試解析
+
                 if (start !== -1 && end !== -1 && end >= start) {
                     const jsonStr = cleanText.substring(start, end + 1);
-                    return JSON.parse(jsonStr);
+                    return { data: JSON.parse(jsonStr), parseError: null };
                 }
-                
-                // Fallback: 嘗試直接解析
-                return JSON.parse(cleanText);
+
+                return { data: JSON.parse(cleanText), parseError: null };
             } catch (error) {
-                console.error("企業級自癒解析模組警告: 無法還原 JSON 結構", error);
-                return null; // 若徹底損毀，回傳 null 以觸發後續的 Fallback 機制
+                console.error("JSON 解析失敗:", error);
+                return { data: null, parseError: error.message || String(error) };
             }
         }
 
-        
         // ==========================================
-        // 防呆事件綁定總管
+        // 防呆事件綁定總管 (避免重複綁定)
         // ==========================================
         function setupSafeEventListeners() {
+            if (listenersInitialized) return;
+            listenersInitialized = true;
+
+            document.getElementById('select-gemini-model')?.addEventListener('change', (e) => {
+                selectedModel = e.target.value;
+                localStorage.setItem('gemini_selected_model', selectedModel);
+                syncModelAndThinkingBadges();
+                window.showToast(`已切換模型為 ${selectedModel}`, 'info');
+            });
+
+            document.getElementById('select-thinking-level')?.addEventListener('change', (e) => {
+                selectedThinkingLevel = e.target.value;
+                localStorage.setItem('gemini_thinking_level', selectedThinkingLevel);
+                syncModelAndThinkingBadges();
+                window.showToast(`思考層級已設為：${selectedThinkingLevel}`, 'info');
+            });
+
+            document.getElementById('btn-reset-token-stats')?.addEventListener('click', resetSessionTokenStats);
+
+            // Google 登入與登出
             document.getElementById('btn-google-login')?.addEventListener('click', () => { 
                 if (window.loginWithGoogle) window.loginWithGoogle(); 
                 else window.showToast('連線模組準備中，請稍候再試', 'warning');
             });
-            document.getElementById('btn-logout')?.addEventListener('click', () => { if(window.logoutGoogle) window.logoutGoogle(); });
+            document.getElementById('btn-logout')?.addEventListener('click', () => {
+                if (window.logoutGoogle) window.logoutGoogle();
+            });
 
+            // Tabs 與彈出視窗
             document.getElementById('tab-btn-stt')?.addEventListener('click', () => switchTab('stt'));
             document.getElementById('tab-btn-translate')?.addEventListener('click', () => switchTab('translate'));
             
-            document.getElementById('btn-api-settings')?.addEventListener('click', () => { document.getElementById('input-api-key').value = currentApiKey; toggleModal('modal-apikey', 'modal-apikey-content'); });
+            document.getElementById('btn-api-settings')?.addEventListener('click', () => {
+                const inputKey = document.getElementById('input-api-key');
+                if (inputKey) inputKey.value = currentApiKey;
+                toggleModal('modal-apikey', 'modal-apikey-content');
+            });
             document.getElementById('btn-close-modal')?.addEventListener('click', () => toggleModal('modal-apikey', 'modal-apikey-content'));
             document.getElementById('btn-save-key')?.addEventListener('click', saveApiKey);
             
@@ -801,18 +1148,22 @@
 
             document.getElementById('btn-close-record-limit')?.addEventListener('click', () => toggleModal('modal-record-limit', 'modal-record-limit-content'));
 
+            // 錄音與語音處理
             document.getElementById('btn-record')?.addEventListener('click', startRecording);
             document.getElementById('btn-record-system')?.addEventListener('click', startSystemRecording);
             document.getElementById('btn-stop-record')?.addEventListener('click', stopRecording);
             document.getElementById('btn-process-audio')?.addEventListener('click', processAudioWithGemini);
             
+            // 翻譯與語音朗讀
             document.getElementById('btn-translate-text')?.addEventListener('click', processTextTranslation);
             document.getElementById('btn-play-audio')?.addEventListener('click', playTranslatedAudio);
             
+            // AI 智慧助手
             document.getElementById('btn-ai-summary')?.addEventListener('click', () => runAIAssistant('summary'));
             document.getElementById('btn-ai-action')?.addEventListener('click', () => runAIAssistant('action'));
             document.getElementById('btn-ai-grammar')?.addEventListener('click', () => runAIAssistant('grammar'));
             
+            // 複製與匯出
             document.getElementById('btn-copy-stt')?.addEventListener('click', () => copyToClipboard('stt-source-text'));
             document.getElementById('btn-export-srt')?.addEventListener('click', exportToSRT);
             document.getElementById('btn-word-stt')?.addEventListener('click', () => exportToWord('stt-source-text', '原文逐字稿'));
@@ -826,7 +1177,9 @@
             document.getElementById('btn-copy-text-out')?.addEventListener('click', () => copyToClipboard('text-output'));
             document.getElementById('btn-word-text-out')?.addEventListener('click', () => exportToWord('text-output', '智慧文字翻譯結果'));
             
-            // Project Save/Load (Local & Cloud)
+            document.getElementById('btn-word-guide')?.addEventListener('click', () => exportToWord('guide-content', 'TONY_STUDIO_系統操作手冊'));
+
+            // 本機與雲端專案管理
             document.getElementById('btn-save-project')?.addEventListener('click', saveProjectData);
             document.getElementById('btn-download-audio')?.addEventListener('click', downloadAudioFile);
             document.getElementById('load-project-input')?.addEventListener('change', loadProjectData);
@@ -836,63 +1189,80 @@
             document.getElementById('btn-cloud-load')?.addEventListener('click', openCloudModal);
             document.getElementById('btn-close-cloud-modal')?.addEventListener('click', closeCloudModal);
 
-            document.getElementById('btn-save-overwrite')?.addEventListener('click', () => { toggleModal('modal-save-options', 'modal-save-options-content'); executeCloudSave(currentCloudProjectId); });
-            document.getElementById('btn-save-new')?.addEventListener('click', () => { toggleModal('modal-save-options', 'modal-save-options-content'); executeCloudSave(null); });
+            document.getElementById('btn-save-overwrite')?.addEventListener('click', () => {
+                toggleModal('modal-save-options', 'modal-save-options-content');
+                executeCloudSave(currentCloudProjectId);
+            });
+            document.getElementById('btn-save-new')?.addEventListener('click', () => {
+                toggleModal('modal-save-options', 'modal-save-options-content');
+                executeCloudSave(null);
+            });
             document.getElementById('btn-close-save-options')?.addEventListener('click', () => toggleModal('modal-save-options', 'modal-save-options-content'));
 
-            // Drag & Drop Upload
+            // 拖曳上傳區
             const fileUploadEl = document.getElementById('file-upload');
             if (fileUploadEl) fileUploadEl.addEventListener('change', handleFileUpload);
             
             const dropZone = document.getElementById('upload-zone');
             const uploadIconContainer = document.getElementById('upload-icon-container');
             const mainText = document.getElementById('upload-text-main');
-            if(dropZone) {
-                dropZone.addEventListener('click', (e) => { if(e.target !== fileUploadEl) fileUploadEl?.click(); });
-                ['dragenter', 'dragover'].forEach(e => dropZone.addEventListener(e, ev => { 
-                    ev.preventDefault(); ev.stopPropagation();
+            if (dropZone) {
+                dropZone.addEventListener('click', (e) => {
+                    if (e.target !== fileUploadEl) fileUploadEl?.click();
+                });
+                ['dragenter', 'dragover'].forEach(evtName => dropZone.addEventListener(evtName, ev => { 
+                    ev.preventDefault();
+                    ev.stopPropagation();
                     dropZone.classList.add('border-brand-500', 'bg-brand-100'); 
                     uploadIconContainer?.classList.add('bg-brand-500', 'text-white'); 
                     uploadIconContainer?.classList.remove('bg-white', 'text-slate-400');
-                    if(mainText) mainText.textContent = "放開以完成上傳！";
+                    if (mainText) mainText.textContent = "放開以完成上傳！";
                 }));
-                ['dragleave', 'drop'].forEach(e => dropZone.addEventListener(e, ev => { 
-                    ev.preventDefault(); ev.stopPropagation();
+                ['dragleave', 'drop'].forEach(evtName => dropZone.addEventListener(evtName, ev => { 
+                    ev.preventDefault();
+                    ev.stopPropagation();
                     dropZone.classList.remove('border-brand-500', 'bg-brand-100'); 
                     uploadIconContainer?.classList.remove('bg-brand-500', 'text-white'); 
                     uploadIconContainer?.classList.add('bg-white', 'text-slate-400');
-                    if(mainText) mainText.textContent = "點擊上傳，或將音檔拖曳至此";
+                    if (mainText) mainText.textContent = "點擊上傳，或將音檔拖曳至此";
                 }));
                 dropZone.addEventListener('drop', async (ev) => {
-                    ev.preventDefault(); ev.stopPropagation();
+                    ev.preventDefault();
+                    ev.stopPropagation();
                     if (ev.dataTransfer.files.length > 0) processSelectedFile(ev.dataTransfer.files[0]);
                 });
             }
         }
 
         // ==========================================
-        // 核心邏輯區 (API 驗證、專案存取、音訊上傳)
+        // 核心邏輯區 (API 驗證、專案存取、音訊下載與備份)
         // ==========================================
         async function saveApiKey() {
             const key = document.getElementById('input-api-key').value.trim(); 
             if (!key) return window.showToast('請輸入金鑰', 'error');
             const btn = document.getElementById('btn-save-key'); 
             const orig = btn.innerHTML; 
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>連線驗證中...'; btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>連線驗證中...';
+            btn.disabled = true;
             try {
-                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELS.TEXT_AND_TRANSLATE}:generateContent?key=${key}`, { 
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, 
-                    body: JSON.stringify({ contents: [{ parts: [{ text: "Hi" }] }] }) 
+                await callGeminiAPI({
+                    apiKey: key,
+                    contents: [{ role: "user", parts: [{ text: "請回覆 OK" }] }],
+                    taskCategory: 'LIGHT',
+                    maxOutputTokens: TOKEN_LIMITS.SHORT,
+                    temperature: 0.1
                 });
-                if (res.ok) { 
-                    currentApiKey = key; localStorage.setItem('gemini_api_key', key); 
-                    updateApiKeyUI(); window.showToast('API 金鑰驗證與儲存成功', 'success'); toggleModal('modal-apikey', 'modal-apikey-content'); 
-                } else {
-                    const err = await res.json();
-                    window.showToast(`無效的金鑰: ${err.error?.message || '驗證失敗'}`, 'error');
-                }
-            } catch (e) { window.showToast('網路連線錯誤，請檢查網路', 'error'); } 
-            finally { btn.innerHTML = orig; btn.disabled = false; }
+                currentApiKey = key;
+                localStorage.setItem('gemini_api_key', key);
+                updateApiKeyUI();
+                window.showToast(`API 金鑰驗證成功（使用模型：${getSelectedModel()}）`, 'success');
+                toggleModal('modal-apikey', 'modal-apikey-content');
+            } catch (e) {
+                window.showToast(`驗證失敗: ${e.message || '請檢查金鑰與網路'}`, 'error');
+            } finally {
+                btn.innerHTML = orig;
+                btn.disabled = false;
+            }
         }
 
         function resetWorkspace() {
@@ -905,14 +1275,15 @@
             
             document.getElementById('audio-playback-container').classList.add('hidden');
             document.getElementById('audio-playback').src = '';
-            document.getElementById('selected-file-info').classList.add('hidden');
-            document.getElementById('selected-file-info').innerHTML = '';
+            const fi = document.getElementById('selected-file-info');
+            fi.className = 'hidden mt-4 text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-4 py-1.5 rounded-lg shadow-sm animate-fade-in';
+            fi.innerHTML = '';
             
             document.getElementById('btn-process-audio').disabled = true;
             document.getElementById('stt-output-section').classList.add('hidden');
             
             const icon = document.getElementById('upload-icon');
-            if(icon) icon.className = "fas fa-file-audio";
+            if (icon) icon.className = "fas fa-file-audio";
             
             audioBlob = null;
             audioBase64 = null;
@@ -926,7 +1297,7 @@
                 aiAssistant: document.getElementById('ai-assistant-output').innerHTML,
                 textInput: document.getElementById('text-input').value,
                 textOutput: document.getElementById('text-output').innerHTML,
-                vocab: document.getElementById('custom-vocab').value,
+                vocab: document.getElementById('custom-vocab').value
             };
         }
 
@@ -937,58 +1308,81 @@
             if (data.textInput) document.getElementById('text-input').value = data.textInput;
             if (data.textOutput) document.getElementById('text-output').innerHTML = data.textOutput;
             if (data.vocab) document.getElementById('custom-vocab').value = data.vocab;
-            document.getElementById('stt-output-section').classList.remove('hidden');
+            if (data.sttSource || data.sttTranslated || data.aiAssistant) {
+                document.getElementById('stt-output-section').classList.remove('hidden');
+            }
         }
 
-        // 本機端備份 (含 Base64 音檔封裝)
         async function saveProjectData() {
             try {
                 let currentAudioData = null;
                 if (audioBlob) {
                     currentAudioData = await new Promise((resolve) => {
                         const reader = new FileReader();
-                        reader.onloadend = () => resolve({ dataUrl: reader.result, type: audioBlob.type, name: audioBlob.name || 'recorded_audio' });
+                        reader.onloadend = () => resolve({
+                            dataUrl: reader.result,
+                            type: audioBlob.type || 'audio/webm',
+                            name: audioBlob.name || 'recorded_audio.webm'
+                        });
                         reader.readAsDataURL(audioBlob);
                     });
                 }
-                const projectData = { version: "3.5", timestamp: new Date().toISOString(), ...getProjectSnapshot(), audioConfig: currentAudioData };
+                const projectData = {
+                    version: "4.0",
+                    timestamp: new Date().toISOString(),
+                    ...getProjectSnapshot(),
+                    audioConfig: currentAudioData
+                };
                 const blob = new Blob([JSON.stringify(projectData, null, 2)], { type: 'application/json' });
                 const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob); a.download = `TONY_STUDIO_Project_${new Date().toISOString().slice(0,10)}.json`;
-                a.click(); URL.revokeObjectURL(a.href);
-                window.showToast('專案檔 (.json) 已備份至本機', 'success');
-            } catch (e) { window.showToast('本機存檔失敗', 'error'); }
-        }
-
-        // 獨立下載實體音檔
-        function downloadAudioFile() {
-            if (!audioBlob) return window.showToast('目前沒有可下載的音檔', 'warning');
-            try {
-                let ext = "webm"; // 預設錄音格式
-                if (audioBlob.type.includes("wav")) ext = "wav";
-                else if (audioBlob.type.includes("mp4")) ext = "mp4";
-                else if (audioBlob.type.includes("mpeg") || audioBlob.type.includes("mp3")) ext = "mp3";
-                
-                if (audioBlob.name && audioBlob.name.includes('.')) {
-                    ext = audioBlob.name.split('.').pop();
-                }
-
-                const audioUrl = URL.createObjectURL(audioBlob);
-                const audioLink = document.createElement('a');
-                audioLink.href = audioUrl;
-                audioLink.download = `TONY_STUDIO_Audio_${new Date().toISOString().slice(0,10)}.${ext}`;
-                document.body.appendChild(audioLink);
-                audioLink.click();
-                document.body.removeChild(audioLink);
-                URL.revokeObjectURL(audioUrl);
-                window.showToast('實體音檔下載成功', 'success');
-            } catch(e) {
-                window.showToast('音檔下載失敗', 'error');
+                a.href = URL.createObjectURL(blob);
+                a.download = `TONY_STUDIO_Project_${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+                window.showToast('專案已完整備份至本機 (.json 內含音檔)', 'success');
+            } catch (e) {
+                window.showToast('本機存檔失敗: ' + e.message, 'error');
             }
         }
 
+        function downloadAudioFile() {
+            const playbackSrc = document.getElementById('audio-playback')?.src || '';
+            if (audioBlob) {
+                let ext = 'webm';
+                const mime = (audioBlob.type || '').toLowerCase();
+                if (mime.includes('mp3') || mime.includes('mpeg')) ext = 'mp3';
+                else if (mime.includes('wav')) ext = 'wav';
+                else if (mime.includes('mp4') || mime.includes('m4a')) ext = 'm4a';
+                else if (mime.includes('ogg')) ext = 'ogg';
+
+                let filename = audioBlob.name || `TONY_STUDIO_Audio_${Date.now()}.${ext}`;
+                if (!/\.[a-z0-9]{2,5}$/i.test(filename)) filename += `.${ext}`;
+
+                const url = URL.createObjectURL(audioBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                window.showToast(`已開始下載音檔：${filename}`, 'success');
+                return;
+            }
+
+            // 雲端跨域限制備援：若播放器有雲端網址，直接開啟雲端音檔分頁供另存
+            if (playbackSrc && playbackSrc.startsWith('http')) {
+                window.open(playbackSrc, '_blank', 'noopener,noreferrer');
+                window.showToast('已在新分頁開啟雲端音檔，請按右鍵「另存音訊」下載後拖曳回上傳框！', 'info');
+                return;
+            }
+
+            window.showToast('目前尚無可下載的錄音或上傳音檔！', 'warning');
+        }
+
         function loadProjectData(event) {
-            const file = event.target.files[0]; if (!file) return;
+            const file = event.target.files[0];
+            if (!file) return;
             const reader = new FileReader();
             reader.onload = async (e) => {
                 try {
@@ -999,32 +1393,44 @@
                     if (data.audioConfig && data.audioConfig.dataUrl) {
                         const res = await fetch(data.audioConfig.dataUrl);
                         audioBlob = await res.blob();
-                        audioBlob.name = data.audioConfig.name;
+                        audioBlob.name = data.audioConfig.name || 'restored_audio.webm';
                         await prepareAudioForGemini();
                         document.getElementById('audio-playback').src = URL.createObjectURL(audioBlob);
                         document.getElementById('audio-playback-container').classList.remove('hidden');
                         document.getElementById('btn-process-audio').disabled = false;
                         
                         const fi = document.getElementById('selected-file-info');
-                        fi.innerHTML = `<i class="fas fa-file-audio mr-1"></i> 已還原本機音檔: ${audioBlob.name}`;
-                        fi.className = "mt-4 text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-4 py-1.5 rounded-lg shadow-sm animate-fade-in";
+                        fi.innerHTML = `<i class="fas fa-file-audio mr-1"></i> 已還原本機音檔: ${escapeHtmlSafe(audioBlob.name)} (${(audioBlob.size / 1024 / 1024).toFixed(2)} MB)`;
+                        fi.classList.remove('hidden');
                     }
-                    window.showToast('✅ 本機專案載入成功！', 'success');
-                } catch (err) { window.showToast('專案檔格式錯誤', 'error'); }
+                    window.showToast('本機專案載入成功！可直接進行 AI 處理', 'success');
+                } catch (err) {
+                    window.showToast('專案檔格式錯誤', 'error');
+                }
                 event.target.value = '';
             };
             reader.readAsText(file);
         }
 
+        // ==========================================
+        // Firebase 雲端專案庫管理
+        // ==========================================
         async function saveCloudProject() {
-            if (!window.firebaseReady || !window.currentUser) return window.showToast('雲端伺服器連線中，或請先登入帳號', 'warning');
-            if (currentCloudProjectId) toggleModal('modal-save-options', 'modal-save-options-content');
-            else executeCloudSave(null);
+            if (!window.firebaseReady || !window.currentUser) {
+                return window.showToast('請先點擊右上角登入 Google 帳號以啟用雲端存檔', 'warning');
+            }
+            if (currentCloudProjectId) {
+                toggleModal('modal-save-options', 'modal-save-options-content');
+            } else {
+                executeCloudSave(null);
+            }
         }
         
         async function executeCloudSave(docIdToUpdate) {
             const btn = document.getElementById('btn-cloud-save');
-            const orig = btn.innerHTML; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 上傳中...'; btn.disabled = true;
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 上傳中...';
+            btn.disabled = true;
             
             try {
                 let downloadUrl = null;
@@ -1039,7 +1445,7 @@
                 }
 
                 const projectData = {
-                    timestamp: new Date().getTime(),
+                    timestamp: Date.now(),
                     ...getProjectSnapshot()
                 };
                 if (downloadUrl) projectData.audioUrl = downloadUrl;
@@ -1049,63 +1455,74 @@
                     await window.fsUpdateDoc(docRef, projectData);
                     window.showToast('專案進度已成功覆蓋更新！', 'success');
                 } else {
-                    projectData.title = `雲端紀錄_${new Date().toLocaleString('zh-TW', { hour12: false, month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' })}`;
+                    projectData.title = `雲端紀錄_${new Date().toLocaleString('zh-TW', { hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}`;
                     const colRef = window.fsCollection(window.cloudDb, 'artifacts', window.cloudAppId, 'users', window.currentUser.uid, 'projects');
                     const newDoc = await window.fsAddDoc(colRef, projectData);
                     currentCloudProjectId = newDoc.id;
-                    window.showToast('專案與音檔已成功建立新檔 ☁️', 'success');
+                    window.showToast('專案與音檔已成功建立雲端新檔！', 'success');
                 }
             } catch (error) { 
                 window.showToast(`雲端存檔失敗: ${error.message}`, 'error'); 
             } finally { 
-                btn.innerHTML = orig; btn.disabled = false; 
+                btn.innerHTML = orig;
+                btn.disabled = false; 
             }
         }
 
-        function closeCloudModal() { toggleModal('modal-cloud', 'modal-cloud-content'); }
+        function closeCloudModal() {
+            toggleModal('modal-cloud', 'modal-cloud-content');
+        }
 
         async function openCloudModal() {
-            if (!window.firebaseReady || !window.currentUser) return window.showToast('請先登入 Google 帳號解鎖雲端功能', 'warning');
-            
+            if (!window.firebaseReady || !window.currentUser) {
+                return window.showToast('請先登入 Google 帳號解鎖雲端功能', 'warning');
+            }
             const listEl = document.getElementById('cloud-projects-list');
-            toggleModal('modal-cloud', 'modal-cloud-content');
+            const m = document.getElementById('modal-cloud');
+            if (m.classList.contains('hidden')) {
+                toggleModal('modal-cloud', 'modal-cloud-content');
+            }
             listEl.innerHTML = '<div class="text-center py-12"><i class="fas fa-circle-notch fa-spin text-blue-500 text-4xl"></i><p class="mt-4 text-slate-500 font-bold tracking-wide">載入雲端紀錄中...</p></div>';
             
             try {
                 const colRef = window.fsCollection(window.cloudDb, 'artifacts', window.cloudAppId, 'users', window.currentUser.uid, 'projects');
                 const snap = await window.fsGetDocs(window.fsQuery(colRef));
-                let projects = []; snap.forEach(doc => projects.push({ id: doc.id, ...doc.data() }));
-                projects.sort((a, b) => b.timestamp - a.timestamp);
+                const projects = [];
+                snap.forEach(d => projects.push({ id: d.id, ...d.data() }));
+                projects.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
                 if (projects.length === 0) {
-                    listEl.innerHTML = '<div class="text-center py-12 text-slate-400"><i class="fas fa-cloud-moon text-5xl mb-4 opacity-50"></i><p class="font-bold text-lg">雲端尚無專案紀錄</p><p class="text-sm mt-2">請點擊上方的「雲端存檔」按鈕來建立您的第一份紀錄</p></div>'; return;
+                    listEl.innerHTML = '<div class="text-center py-12 text-slate-400"><i class="fas fa-cloud-moon text-5xl mb-4 opacity-50"></i><p class="font-bold text-lg">雲端尚無專案紀錄</p><p class="text-sm mt-2">請點擊上方的「雲端存檔」按鈕來建立您的第一份紀錄</p></div>';
+                    return;
                 }
                 
                 listEl.innerHTML = projects.map(p => `
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center p-5 bg-white border border-slate-200 rounded-xl mb-3 hover:border-blue-300 hover:shadow-md transition-all group">
                         <div class="mb-4 sm:mb-0 w-full sm:w-auto flex-1 pr-4">
-                            <div id="title-view-${p.id}" class="font-bold text-slate-800 text-base flex items-center gap-2 group/title">
+                            <div id="title-view-${p.id}" class="font-bold text-slate-800 text-base flex items-center gap-2">
                                 <i class="fas ${p.audioUrl ? 'fa-file-audio' : 'fa-file-alt'} text-blue-500"></i>
-                                <span id="title-text-${p.id}" class="truncate max-w-[180px] sm:max-w-[300px]">${p.title}</span>
-                                <button onclick="startRename('${p.id}')" class="text-slate-400 hover:text-brand-500 transition-colors p-1" title="重新命名">
+                                <span id="title-text-${p.id}" class="truncate max-w-[180px] sm:max-w-[300px]">${escapeHtmlSafe(p.title || '未命名專案')}</span>
+                                <button type="button" onclick="startRename('${p.id}')" class="text-slate-400 hover:text-brand-500 transition-colors p-1" title="重新命名">
                                     <i class="fas fa-pencil-alt text-xs"></i>
                                 </button>
                             </div>
                             <div id="title-edit-${p.id}" class="hidden items-center gap-2 mt-1">
                                 <i class="fas ${p.audioUrl ? 'fa-file-audio' : 'fa-file-alt'} text-blue-500"></i>
-                                <input type="text" id="input-rename-${p.id}" value="${p.title}" class="px-2 py-1 text-sm border border-brand-300 rounded focus:outline-none focus:ring-1 focus:ring-brand-500 w-[150px] sm:w-[250px]">
-                                <button onclick="saveRename('${p.id}')" class="text-emerald-500 hover:text-emerald-600 bg-emerald-50 hover:bg-emerald-100 p-1.5 rounded transition-colors" title="儲存"><i class="fas fa-check"></i></button>
-                                <button onclick="cancelRename('${p.id}')" class="text-red-400 hover:text-red-500 bg-red-50 hover:bg-red-100 p-1.5 rounded transition-colors" title="取消"><i class="fas fa-times"></i></button>
+                                <input type="text" id="input-rename-${p.id}" value="${escapeHtmlSafe(p.title || '')}" class="px-2 py-1 text-sm border border-brand-300 rounded focus:outline-none focus:ring-1 focus:ring-brand-500 w-[150px] sm:w-[250px]">
+                                <button type="button" onclick="saveRename('${p.id}')" class="text-emerald-500 hover:text-emerald-600 bg-emerald-50 hover:bg-emerald-100 p-1.5 rounded transition-colors" title="儲存"><i class="fas fa-check"></i></button>
+                                <button type="button" onclick="cancelRename('${p.id}')" class="text-red-400 hover:text-red-500 bg-red-50 hover:bg-red-100 p-1.5 rounded transition-colors" title="取消"><i class="fas fa-times"></i></button>
                             </div>
-                            <div class="text-xs text-slate-400 mt-1.5 font-medium"><i class="far fa-clock"></i> ${new Date(p.timestamp).toLocaleString('zh-TW')}</div>
+                            <div class="text-xs text-slate-400 mt-1.5 font-medium"><i class="far fa-clock"></i> ${new Date(p.timestamp || Date.now()).toLocaleString('zh-TW')}</div>
                         </div>
                         <div class="flex gap-2 w-full sm:w-auto mt-3 sm:mt-0">
-                            <button onclick="loadCloudProject('${p.id}')" class="flex-1 sm:flex-none px-5 py-2.5 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2"><i class="fas fa-cloud-download-alt"></i> 載入</button>
-                            <button onclick="deleteCloudProject('${p.id}')" class="flex-1 sm:flex-none px-4 py-2.5 bg-white hover:bg-red-50 text-red-500 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 border border-slate-200 hover:border-red-200"><i class="fas fa-trash-alt"></i> 刪除</button>
+                            <button type="button" onclick="loadCloudProject('${p.id}')" class="flex-1 sm:flex-none px-5 py-2.5 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2"><i class="fas fa-cloud-download-alt"></i> 載入</button>
+                            <button type="button" id="btn-del-${p.id}" onclick="deleteCloudProject('${p.id}')" class="flex-1 sm:flex-none px-4 py-2.5 bg-white hover:bg-red-50 text-red-500 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 border border-slate-200 hover:border-red-200"><i class="fas fa-trash-alt"></i> 刪除</button>
                         </div>
                     </div>
                 `).join('');
-            } catch (error) { listEl.innerHTML = `<div class="text-center py-10 text-red-500"><i class="fas fa-exclamation-triangle text-4xl mb-3"></i><p class="font-bold">讀取失敗: ${error.message}</p></div>`; }
+            } catch (error) {
+                listEl.innerHTML = `<div class="text-center py-10 text-red-500"><i class="fas fa-exclamation-triangle text-4xl mb-3"></i><p class="font-bold">讀取失敗: ${escapeHtmlSafe(error.message)}</p></div>`;
+            }
         }
 
         window.loadCloudProject = async function(docId) {
@@ -1123,100 +1540,127 @@
                     if (data.audioUrl) {
                         try {
                             const response = await fetch(data.audioUrl);
-                            if (!response.ok) throw new Error("CORS Error");
+                            if (!response.ok) throw new Error('CORS or HTTP error');
                             audioBlob = await response.blob();
-                            audioBlob.isCloudUrl = true; 
+                            audioBlob.isCloudUrl = true;
                             await prepareAudioForGemini();
                             document.getElementById('audio-playback').src = URL.createObjectURL(audioBlob);
                             document.getElementById('audio-playback-container').classList.remove('hidden');
                             document.getElementById('btn-process-audio').disabled = false;
                             
                             const fi = document.getElementById('selected-file-info');
-                            fi.innerHTML = `<i class="fas fa-cloud-download-alt mr-1"></i> 已還原雲端音檔`;
-                            fi.className = "mt-4 text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-4 py-1.5 rounded-lg shadow-sm animate-fade-in";
+                            fi.innerHTML = `<i class="fas fa-cloud-download-alt mr-1"></i> 已還原雲端音檔 (${(audioBlob.size / 1024 / 1024).toFixed(2)} MB)`;
+                            fi.classList.remove('hidden');
                         } catch (err) {
-                            window.showToast('音檔受雲端安全限制，請見畫面上方指示', 'warning');
                             document.getElementById('audio-playback').src = data.audioUrl;
                             document.getElementById('audio-playback-container').classList.remove('hidden');
                             document.getElementById('btn-process-audio').disabled = true;
-                            
+
                             const fi = document.getElementById('selected-file-info');
-                            fi.innerHTML = `<i class="fas fa-exclamation-triangle mr-1"></i> 雲端音檔受保護。請點擊上方「下載音檔」後，重新拖曳至此框即可解鎖 AI 處理！`;
-                            fi.className = "mt-4 text-sm font-bold text-amber-700 bg-amber-50 border border-amber-300 inline-block px-4 py-1.5 rounded-lg shadow-sm animate-fade-in";
+                            fi.className = 'mt-4 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-300 inline-block px-4 py-2 rounded-lg shadow-sm';
+                            fi.innerHTML = `<i class="fas fa-exclamation-triangle mr-1 text-amber-600"></i> 雲端音檔受瀏覽器跨域保護：可點上方「下載音檔」存回電腦，再拖曳回此框即可解鎖 AI 處理！`;
+                            window.showToast('已載入文字進度。如需再次 AI 轉錄，請點「下載音檔」後拖回上傳區', 'warning');
                         }
-                    } else {
-                         audioBlob = null; audioBase64 = null;
-                         document.getElementById('audio-playback-container').classList.add('hidden');
-                         document.getElementById('audio-playback').src = '';
-                         document.getElementById('btn-process-audio').disabled = true;
-                         document.getElementById('selected-file-info').classList.add('hidden');
                     }
-                    
-                    closeCloudModal(); window.showToast('✅ 雲端專案載入成功！', 'success');
+                    closeCloudModal();
+                    window.showToast('雲端專案載入成功！', 'success');
                 }
-            } catch(e) { window.showToast(`載入失敗: ${e.message}`, 'error'); }
+            } catch (e) {
+                window.showToast(`載入失敗: ${e.message}`, 'error');
+            }
         };
 
+        // 兩段式安全刪除確認（不使用瀏覽器原生 confirm()）
         window.deleteCloudProject = async function(docId) {
             if (!window.currentUser) return;
-            if (!confirm("確定要從雲端永久刪除這筆專案紀錄嗎？")) return;
+            const btn = document.getElementById(`btn-del-${docId}`);
+            if (btn && btn.dataset.confirming !== 'true') {
+                btn.dataset.confirming = 'true';
+                btn.className = 'flex-1 sm:flex-none px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-sm';
+                btn.innerHTML = '<i class="fas fa-exclamation-circle"></i> 確定刪除？';
+                setTimeout(() => {
+                    if (btn && btn.dataset.confirming === 'true') {
+                        btn.dataset.confirming = 'false';
+                        btn.className = 'flex-1 sm:flex-none px-4 py-2.5 bg-white hover:bg-red-50 text-red-500 rounded-lg text-sm font-bold transition-all flex items-center justify-center gap-2 border border-slate-200 hover:border-red-200';
+                        btn.innerHTML = '<i class="fas fa-trash-alt"></i> 刪除';
+                    }
+                }, 3500);
+                return;
+            }
             try {
                 const docRef = window.fsDoc(window.cloudDb, 'artifacts', window.cloudAppId, 'users', window.currentUser.uid, 'projects', docId);
                 await window.fsDeleteDoc(docRef);
-                window.showToast('🗑️ 專案已刪除', 'success'); openCloudModal();
-            } catch(e) { window.showToast(`刪除失敗: ${e.message}`, 'error'); }
+                window.showToast('雲端專案已刪除', 'success');
+                openCloudModal();
+            } catch (e) {
+                window.showToast(`刪除失敗: ${e.message}`, 'error');
+            }
         };
 
         window.startRename = function(id) {
-            document.getElementById(`title-view-${id}`).classList.add('hidden');
-            document.getElementById(`title-view-${id}`).classList.remove('flex');
-            document.getElementById(`title-edit-${id}`).classList.remove('hidden');
-            document.getElementById(`title-edit-${id}`).classList.add('flex');
-            document.getElementById(`input-rename-${id}`).focus();
+            document.getElementById(`title-view-${id}`)?.classList.add('hidden');
+            document.getElementById(`title-view-${id}`)?.classList.remove('flex');
+            document.getElementById(`title-edit-${id}`)?.classList.remove('hidden');
+            document.getElementById(`title-edit-${id}`)?.classList.add('flex');
+            document.getElementById(`input-rename-${id}`)?.focus();
         };
 
         window.cancelRename = function(id) {
-            document.getElementById(`title-edit-${id}`).classList.add('hidden');
-            document.getElementById(`title-edit-${id}`).classList.remove('flex');
-            document.getElementById(`title-view-${id}`).classList.remove('hidden');
-            document.getElementById(`title-view-${id}`).classList.add('flex');
+            document.getElementById(`title-edit-${id}`)?.classList.add('hidden');
+            document.getElementById(`title-edit-${id}`)?.classList.remove('flex');
+            document.getElementById(`title-view-${id}`)?.classList.remove('hidden');
+            document.getElementById(`title-view-${id}`)?.classList.add('flex');
         };
 
         window.saveRename = async function(id) {
             if (!window.currentUser) return;
-            const newTitle = document.getElementById(`input-rename-${id}`).value.trim();
+            const newTitle = document.getElementById(`input-rename-${id}`)?.value.trim();
             if (!newTitle) return window.showToast('名稱不能為空', 'warning');
             
             try {
-                if(typeof window.fsUpdateDoc !== 'function') throw new Error("Firebase 更新模組載入失敗");
                 const docRef = window.fsDoc(window.cloudDb, 'artifacts', window.cloudAppId, 'users', window.currentUser.uid, 'projects', id);
                 await window.fsUpdateDoc(docRef, { title: newTitle });
-                
                 document.getElementById(`title-text-${id}`).textContent = newTitle;
                 window.cancelRename(id);
-                window.showToast('✅ 專案名稱已更新', 'success');
+                window.showToast('專案名稱已更新', 'success');
             } catch (e) {
                 window.showToast(`更新失敗: ${e.message}`, 'error');
             }
         };
 
+        // ==========================================
+        // 匯出功能總管 (富文本複製 & Word & SRT)
+        // ==========================================
         function copyToClipboard(id) {
-            const el = document.getElementById(id); if(!el) return;
-            const t = el.tagName === 'TEXTAREA' || el.tagName === 'INPUT' ? el.value : el.innerText;
-            if(!t || t.trim() === '') return window.showToast('無內容可複製', 'warning');
-            const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
-            try { document.execCommand('copy'); window.showToast('已成功複製到剪貼簿', 'success'); } 
-            catch (e) { window.showToast('複製失敗', 'error'); } finally { document.body.removeChild(ta); }
+            const el = document.getElementById(id);
+            if (!el) return;
+            const t = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') ? el.value : el.innerText;
+            if (!t || t.trim() === '') return window.showToast('無內容可複製', 'warning');
+            const ta = document.createElement("textarea");
+            ta.value = t;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                window.showToast('已成功複製到剪貼簿', 'success');
+            } catch (e) {
+                window.showToast('複製失敗', 'error');
+            } finally {
+                document.body.removeChild(ta);
+            }
         }
 
         function exportToWord(elementId, filenamePrefix) {
-            const el = document.getElementById(elementId); if (!el) return;
-            let contentHtml = el.tagName === 'TEXTAREA' ? el.value.trim().split('\n').map(p => `<p>${p}</p>`).join('') : el.innerHTML.trim();
-            if(!contentHtml || contentHtml === '') return window.showToast('無內容可匯出', 'warning');
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const contentHtml = el.tagName === 'TEXTAREA'
+                ? el.value.trim().split('\n').map(p => `<p>${escapeHtmlSafe(p)}</p>`).join('')
+                : el.innerHTML.trim();
+            if (!contentHtml) return window.showToast('無內容可匯出', 'warning');
 
             const html = `
             <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-            <head><meta charset='utf-8'><title>${filenamePrefix}</title>
+            <head><meta charset='utf-8'><title>${escapeHtmlSafe(filenamePrefix)}</title>
             <style>
                 body { font-family: 'Microsoft JhengHei', '微軟正黑體', Arial, sans-serif; color: #1e293b; line-height: 1.8; padding: 20px; }
                 h1, h2, h3 { color: #0284c7; margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; font-weight: bold; }
@@ -1226,26 +1670,32 @@
                 strong, b { font-weight: bold; color: #b91c1c; background-color: #fef2f2; padding: 0 4px; border-radius: 3px; }
             </style></head>
             <body>
-                <h2 style="text-align: center; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">${filenamePrefix} - TONY STUDIO 系統匯出報告</h2>
+                <h2 style="text-align: center; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">${escapeHtmlSafe(filenamePrefix)} - @2020 TonyStudio 匯出報告</h2>
                 ${contentHtml}
             </body></html>`; 
             const b = new Blob(['\ufeff', html], { type: 'application/msword' }); 
-            const l = document.createElement('a'); l.href = URL.createObjectURL(b); 
-            l.download = `${filenamePrefix}_${new Date().toISOString().slice(0,10).replace(/-/g, "")}.doc`; 
-            l.click(); window.showToast('已完美匯出為 Word 檔案', 'success');
+            const l = document.createElement('a');
+            l.href = URL.createObjectURL(b); 
+            l.download = `${filenamePrefix}_${new Date().toISOString().slice(0, 10).replace(/-/g, "")}.doc`; 
+            l.click();
+            setTimeout(() => URL.revokeObjectURL(l.href), 1500);
+            window.showToast('已匯出為 Word 檔案', 'success');
         }
 
         function exportToSRT() {
             const t = document.getElementById('stt-source-text').innerText; 
-            if (!t || t.includes('【錯誤】')) return window.showToast('無有效的 SRT 內容', 'warning');
+            if (!t || t.includes('【處理錯誤】')) return window.showToast('無有效的 SRT 內容', 'warning');
             const b = new Blob(['\ufeff', t], { type: 'text/plain' }); 
-            const l = document.createElement('a'); l.href = URL.createObjectURL(b); l.download = `Subtitle_${Date.now()}.srt`; l.click();
+            const l = document.createElement('a');
+            l.href = URL.createObjectURL(b);
+            l.download = `Subtitle_${Date.now()}.srt`;
+            l.click();
+            setTimeout(() => URL.revokeObjectURL(l.href), 1500);
         }
 
         // ==========================================
-        // 音訊上傳與錄音邏輯
+        // 本機降頻壓縮引擎 + 30MB 上傳與 .webm 支援
         // ==========================================
-        
         async function compressAudio(file, targetSampleRate = 16000) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1253,16 +1703,19 @@
                     try {
                         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
                         const audioBuffer = await audioContext.decodeAudioData(e.target.result);
-                        const offlineContext = new OfflineAudioContext(1, audioBuffer.duration * targetSampleRate, targetSampleRate);
+                        const offlineContext = new OfflineAudioContext(1, Math.ceil(audioBuffer.duration * targetSampleRate), targetSampleRate);
                         const source = offlineContext.createBufferSource();
                         source.buffer = audioBuffer;
                         source.connect(offlineContext.destination);
                         source.start(0);
                         const renderedBuffer = await offlineContext.startRendering();
+                        audioContext.close().catch(() => {});
                         const wavBlob = audioBufferToWav(renderedBuffer);
-                        const newFileName = "compressed_" + file.name.replace(/\.[^/.]+$/, ".wav");
+                        const newFileName = "compressed_" + file.name.replace(/\.[^/.]+$/, "") + ".wav";
                         resolve(new File([wavBlob], newFileName, { type: "audio/wav" }));
-                    } catch (err) { reject(err); }
+                    } catch (err) {
+                        reject(err);
+                    }
                 };
                 reader.onerror = reject;
                 reader.readAsArrayBuffer(file);
@@ -1270,16 +1723,29 @@
         }
 
         function audioBufferToWav(buffer) {
-            const numOfChan = buffer.numberOfChannels, length = buffer.length * numOfChan * 2 + 44;
+            const numOfChan = buffer.numberOfChannels;
+            const length = buffer.length * numOfChan * 2 + 44;
             const out = new DataView(new ArrayBuffer(length));
             let pos = 0;
-            const writeString = (str) => { for (let i = 0; i < str.length; i++) out.setUint8(pos + i, str.charCodeAt(i)); pos += str.length; };
+            const writeString = (str) => {
+                for (let i = 0; i < str.length; i++) out.setUint8(pos + i, str.charCodeAt(i));
+                pos += str.length;
+            };
             const writeUint16 = (data) => { out.setUint16(pos, data, true); pos += 2; };
             const writeUint32 = (data) => { out.setUint32(pos, data, true); pos += 4; };
-            writeString('RIFF'); writeUint32(length - 8); writeString('WAVE');
-            writeString('fmt '); writeUint32(16); writeUint16(1); writeUint16(numOfChan);
-            writeUint32(buffer.sampleRate); writeUint32(buffer.sampleRate * 2 * numOfChan);
-            writeUint16(numOfChan * 2); writeUint16(16); writeString('data'); writeUint32(length - pos - 4);
+            writeString('RIFF');
+            writeUint32(length - 8);
+            writeString('WAVE');
+            writeString('fmt ');
+            writeUint32(16);
+            writeUint16(1);
+            writeUint16(numOfChan);
+            writeUint32(buffer.sampleRate);
+            writeUint32(buffer.sampleRate * 2 * numOfChan);
+            writeUint16(numOfChan * 2);
+            writeUint16(16);
+            writeString('data');
+            writeUint32(length - pos - 4);
             const channels = [];
             for (let i = 0; i < numOfChan; i++) channels.push(buffer.getChannelData(i));
             let offset = 0;
@@ -1287,140 +1753,135 @@
                 for (let i = 0; i < numOfChan; i++) {
                     let sample = Math.max(-1, Math.min(1, channels[i][offset]));
                     sample = (0.5 + sample < 0 ? sample * 32768 : sample * 32767) | 0;
-                    out.setInt16(pos, sample, true); pos += 2;
+                    out.setInt16(pos, sample, true);
+                    pos += 2;
                 }
                 offset++;
             }
             return new Blob([out], { type: "audio/wav" });
         }
 
-        function downloadAudioFile() {
-            if (!audioBlob) {
-                // 備用方案：如果 audioBlob 因為跨域限制抓不到，但播放器上有雲端網址，就直接用該網址下載
-                const audioSrc = document.getElementById('audio-playback').src;
-                if (audioSrc && audioSrc.startsWith('http')) {
-                    const link = document.createElement('a');
-                    link.href = audioSrc;
-                    link.download = `TONY_STUDIO_Audio_Cloud_${new Date().toISOString().slice(0,10)}.webm`;
-                    link.target = "_blank"; // 跨域網址強制另開視窗下載
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    window.showToast('已從雲端連結強制開啟下載', 'success');
-                    return;
-                }
-                return window.showToast('目前沒有可下載的本機音檔', 'warning');
+        function resolveAudioMimeType(blobOrFile) {
+            let mt = (blobOrFile?.type || '').split(';')[0].trim().toLowerCase();
+            const name = (blobOrFile?.name || '').toLowerCase();
+            if (!mt || mt === 'application/octet-stream' || mt === 'video/webm') {
+                if (name.endsWith('.webm') || mt === 'video/webm') return 'audio/webm';
+                if (name.endsWith('.mp3')) return 'audio/mpeg';
+                if (name.endsWith('.wav')) return 'audio/wav';
+                if (name.endsWith('.m4a') || name.endsWith('.mp4')) return 'audio/mp4';
+                if (name.endsWith('.ogg')) return 'audio/ogg';
+                if (name.endsWith('.aac')) return 'audio/aac';
             }
-            
-            try {
-                let ext = "webm"; // 預設錄音格式
-                if (audioBlob.type.includes("wav")) ext = "wav";
-                else if (audioBlob.type.includes("mp4")) ext = "mp4";
-                else if (audioBlob.type.includes("mpeg") || audioBlob.type.includes("mp3")) ext = "mp3";
-                
-                if (audioBlob.name && audioBlob.name.includes('.')) {
-                    ext = audioBlob.name.split('.').pop();
-                }
-
-                const audioUrl = URL.createObjectURL(audioBlob);
-                const audioLink = document.createElement('a');
-                audioLink.href = audioUrl;
-                audioLink.download = `TONY_STUDIO_Audio_${new Date().toISOString().slice(0,10)}.${ext}`;
-                document.body.appendChild(audioLink);
-                audioLink.click();
-                document.body.removeChild(audioLink);
-                URL.revokeObjectURL(audioUrl);
-                window.showToast('實體音檔下載成功', 'success');
-            } catch(e) {
-                window.showToast('音檔下載失敗', 'error');
-            }
+            if (mt === 'audio/mp3') return 'audio/mpeg';
+            return mt || 'audio/webm';
         }
 
-        async function handleFileUpload(e) { if (e.target.files.length > 0) processSelectedFile(e.target.files[0]); }
+        async function handleFileUpload(e) {
+            if (e.target.files.length > 0) {
+                await processSelectedFile(e.target.files[0]);
+                e.target.value = '';
+            }
+        }
         
         async function processSelectedFile(file) {
             try {
                 let processedFile = file;
-                // 容量天花板上調至 30MB
-                if (file.size > 30 * 1024 * 1024) {
-                    if(window.showToast) window.showToast("檔案超過 30MB，啟動本機降頻壓縮...", "info");
+                if (file.size > MAX_FILE_SIZE_BYTES) {
+                    const origMB = (file.size / 1024 / 1024).toFixed(2);
+                    window.showToast(`檔案達 ${origMB} MB (超過 30MB)，嘗試本機降頻處理...`, "info");
                     try {
-                        processedFile = await compressAudio(file, 16000);
-                        const newSize = (processedFile.size / 1024 / 1024).toFixed(2);
-                        
-                        // 防呆機制：如果降頻解碼後體積反而膨脹 (因MP3轉無損WAV)，則直接攔截
-                        if (processedFile.size > file.size) {
-                            if(window.showToast) window.showToast("原檔已是高壓縮格式(如 MP3)，轉檔後反而膨脹，請先手動裁切時長。", "error");
-                            return;
+                        const candidate = await compressAudio(file, 16000);
+                        // 防止高壓縮格式 (MP3/WebM/M4A) 轉 WAV 反而膨脹
+                        if (candidate.size >= file.size || candidate.size > MAX_FILE_SIZE_BYTES) {
+                            return window.showToast(`原檔 (${origMB} MB) 已為高壓縮音訊，轉 WAV 後無法低於 30MB 上限。請先裁切分段後上傳！`, "error");
                         }
-
-                        if(window.showToast) window.showToast(`壓縮成功！縮減至 ${newSize} MB`, "success");
-                        if (processedFile.size > 30 * 1024 * 1024) {
-                            return window.showToast("壓縮後仍超過 30MB，請手動裁切。", "error");
-                        }
+                        processedFile = candidate;
+                        window.showToast(`降頻成功！縮減至 ${(processedFile.size / 1024 / 1024).toFixed(2)} MB`, "success");
                     } catch (err) {
-                        return window.showToast("壓縮失敗，請確認檔案格式。", "error");
+                        return window.showToast(`檔案超過 30MB 且無法自動降頻，請先將音檔分段裁切再上傳。`, "error");
                     }
                 }
 
-                audioBlob = processedFile; await prepareAudioForGemini();
+                audioBlob = processedFile;
+                await prepareAudioForGemini();
                 document.getElementById('audio-playback').src = URL.createObjectURL(audioBlob);
                 document.getElementById('audio-playback-container').classList.remove('hidden');
 
                 const fi = document.getElementById('selected-file-info');
-                fi.innerHTML = `<i class="fas fa-check-circle mr-1"></i> 已載入: ${audioBlob.name} (${(audioBlob.size/1024/1024).toFixed(2)} MB)`;
-                fi.className = "mt-4 text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-4 py-1.5 rounded-lg shadow-sm animate-fade-in";
+                fi.className = 'mt-4 text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-4 py-1.5 rounded-lg shadow-sm animate-fade-in';
+                fi.innerHTML = `<i class="fas fa-check-circle mr-1"></i> 已載入: ${escapeHtmlSafe(audioBlob.name)} (${(audioBlob.size / 1024 / 1024).toFixed(2)} MB)`;
 
                 const icon = document.getElementById('upload-icon');
-                if(icon) { icon.className = "fas fa-check-circle text-emerald-500"; }
+                if (icon) icon.className = "fas fa-check-circle text-emerald-500";
 
                 document.getElementById('btn-process-audio').disabled = false;
-                if(window.showToast) window.showToast('音檔載入就緒，可開始 AI 處理', 'success');
+                window.showToast('音檔載入就緒，可開始 AI 處理', 'success');
                 currentCloudProjectId = null;
-            } catch (err) { if(window.showToast) window.showToast('音檔讀取失敗', 'error'); }
+            } catch (err) {
+                window.showToast('音檔讀取失敗: ' + err.message, 'error');
+            }
         }
 
         async function prepareAudioForGemini() { 
-            return new Promise((res) => { 
-                const r = new FileReader(); r.readAsDataURL(audioBlob); 
-                r.onloadend = () => { audioBase64 = r.result.split(',')[1]; res(); } 
+            return new Promise((res, rej) => { 
+                const r = new FileReader();
+                r.onerror = rej;
+                r.onloadend = () => {
+                    audioBase64 = (r.result || '').split(',')[1] || '';
+                    res();
+                };
+                r.readAsDataURL(audioBlob); 
             }); 
         }
 
+        // ==========================================
+        // 麥克風錄音與系統分頁音訊側錄
+        // ==========================================
         async function startRecording() {
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                let mt = 'audio/webm'; if(!MediaRecorder.isTypeSupported(mt)) mt = 'audio/mp4'; if(!MediaRecorder.isTypeSupported(mt)) mt = '';
+                let mt = 'audio/webm';
+                if (!MediaRecorder.isTypeSupported(mt)) mt = 'audio/mp4';
+                if (!MediaRecorder.isTypeSupported(mt)) mt = '';
                 
                 mediaRecorder = mt ? new MediaRecorder(stream, { mimeType: mt }) : new MediaRecorder(stream); 
                 audioChunks = [];
                 mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
                 mediaRecorder.onstop = async () => {
-                    audioBlob = new Blob(audioChunks, { type: mt || 'audio/wav' }); 
-                    audioBlob.name = `一般麥克風錄音_${Date.now()}.webm`; 
+                    const ext = (mt && mt.includes('mp4')) ? 'm4a' : 'webm';
+                    audioBlob = new Blob(audioChunks, { type: mt || 'audio/webm' }); 
+                    audioBlob.name = `一般麥克風錄音_${Date.now()}.${ext}`; 
                     await prepareAudioForGemini();
                     document.getElementById('audio-playback').src = URL.createObjectURL(audioBlob); 
                     document.getElementById('audio-playback-container').classList.remove('hidden');
                     document.getElementById('btn-process-audio').disabled = false;
+
+                    const fi = document.getElementById('selected-file-info');
+                    fi.className = 'mt-4 text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-4 py-1.5 rounded-lg shadow-sm animate-fade-in';
+                    fi.innerHTML = `<i class="fas fa-microphone mr-1"></i> 錄音完成: ${escapeHtmlSafe(audioBlob.name)} (${(audioBlob.size / 1024 / 1024).toFixed(2)} MB)`;
+
                     stream.getTracks().forEach(t => t.stop());
                 };
                 
-                mediaRecorder.start(100); isRecording = true; recordSeconds = 0; currentCloudProjectId = null;
+                mediaRecorder.start(250);
+                isRecording = true;
+                recordSeconds = 0;
+                currentCloudProjectId = null;
                 document.getElementById('btn-record-container').classList.add('hidden'); 
                 document.getElementById('recording-indicator').classList.remove('hidden');
                 document.getElementById('recording-indicator').classList.add('flex');
                 
+                clearInterval(recordTimerInterval);
                 recordTimerInterval = setInterval(() => { 
                     recordSeconds++; 
-                    document.getElementById('record-time').textContent = `${Math.floor(recordSeconds/60).toString().padStart(2,'0')}:${(recordSeconds%60).toString().padStart(2,'0')}`; 
-                    
+                    document.getElementById('record-time').textContent = `${Math.floor(recordSeconds / 60).toString().padStart(2, '0')}:${(recordSeconds % 60).toString().padStart(2, '0')}`; 
                     if (recordSeconds >= 1800) {
                         stopRecording();
                         toggleModal('modal-record-limit', 'modal-record-limit-content');
                     }
                 }, 1000);
             } catch (err) { 
-                window.showToast(`無法存取麥克風: 請確認系統權限設定`, 'error'); 
+                window.showToast('無法存取麥克風：請確認瀏覽器權限，或改於本機瀏覽器直接開啟檔案', 'error'); 
             }
         }
 
@@ -1432,50 +1893,63 @@
                 });
                 
                 if (stream.getAudioTracks().length === 0) {
-                    window.showToast('操作錯誤：請務必在分享畫面時勾選「分享分頁音訊」！', 'error');
+                    window.showToast('操作錯誤：請務必在分享視窗左下角勾選「分享分頁音訊」！', 'error');
                     stream.getTracks().forEach(t => t.stop());
                     return;
                 }
 
                 const audioStream = new MediaStream([stream.getAudioTracks()[0]]);
-                let mt = 'audio/webm'; if(!MediaRecorder.isTypeSupported(mt)) mt = 'audio/mp4'; if(!MediaRecorder.isTypeSupported(mt)) mt = '';
+                let mt = 'audio/webm';
+                if (!MediaRecorder.isTypeSupported(mt)) mt = 'audio/mp4';
+                if (!MediaRecorder.isTypeSupported(mt)) mt = '';
                 
                 mediaRecorder = mt ? new MediaRecorder(audioStream, { mimeType: mt }) : new MediaRecorder(audioStream); 
                 audioChunks = [];
                 mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
                 mediaRecorder.onstop = async () => {
-                    audioBlob = new Blob(audioChunks, { type: mt || 'audio/wav' }); 
-                    audioBlob.name = `YouTube_擷取音檔_${Date.now()}.webm`; 
+                    const ext = (mt && mt.includes('mp4')) ? 'm4a' : 'webm';
+                    audioBlob = new Blob(audioChunks, { type: mt || 'audio/webm' }); 
+                    audioBlob.name = `分頁側錄音檔_${Date.now()}.${ext}`; 
                     await prepareAudioForGemini();
                     document.getElementById('audio-playback').src = URL.createObjectURL(audioBlob); 
                     document.getElementById('audio-playback-container').classList.remove('hidden');
                     document.getElementById('btn-process-audio').disabled = false;
+
+                    const fi = document.getElementById('selected-file-info');
+                    fi.className = 'mt-4 text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 inline-block px-4 py-1.5 rounded-lg shadow-sm animate-fade-in';
+                    fi.innerHTML = `<i class="fab fa-youtube mr-1 text-red-500"></i> 分頁收音完成: ${escapeHtmlSafe(audioBlob.name)} (${(audioBlob.size / 1024 / 1024).toFixed(2)} MB)`;
+
                     stream.getTracks().forEach(t => t.stop());
                 };
                 
-                mediaRecorder.start(100); isRecording = true; recordSeconds = 0; currentCloudProjectId = null;
+                mediaRecorder.start(250);
+                isRecording = true;
+                recordSeconds = 0;
+                currentCloudProjectId = null;
                 document.getElementById('btn-record-container').classList.add('hidden'); 
                 document.getElementById('recording-indicator').classList.remove('hidden');
                 document.getElementById('recording-indicator').classList.add('flex');
                 
+                clearInterval(recordTimerInterval);
                 recordTimerInterval = setInterval(() => { 
                     recordSeconds++; 
-                    document.getElementById('record-time').textContent = `${Math.floor(recordSeconds/60).toString().padStart(2,'0')}:${(recordSeconds%60).toString().padStart(2,'0')}`; 
-                    
+                    document.getElementById('record-time').textContent = `${Math.floor(recordSeconds / 60).toString().padStart(2, '0')}:${(recordSeconds % 60).toString().padStart(2, '0')}`; 
                     if (recordSeconds >= 1800) {
                         stopRecording();
                         toggleModal('modal-record-limit', 'modal-record-limit-content');
                     }
                 }, 1000);
             } catch (err) { 
-                window.showToast(`無法存取系統音訊，請確認已授權分享`, 'error'); 
+                window.showToast('無法存取系統音訊，請確認已授權分頁分享', 'error'); 
             }
         }
 
         function stopRecording() {
             if (mediaRecorder && isRecording) {
-                mediaRecorder.stop(); mediaRecorder.stream.getTracks().forEach(t => t.stop());
-                isRecording = false; clearInterval(recordTimerInterval);
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(t => t.stop());
+                isRecording = false;
+                clearInterval(recordTimerInterval);
                 document.getElementById('btn-record-container').classList.remove('hidden'); 
                 document.getElementById('recording-indicator').classList.add('hidden');
                 document.getElementById('recording-indicator').classList.remove('flex');
@@ -1483,27 +1957,32 @@
         }
 
         // ==========================================
-        // Gemini AI 處理邏輯 (Markdown 與富文本)
+        // Gemini AI 處理邏輯 (轉錄、翻譯、JSON 智慧助手)
         // ==========================================
         function setUILoading(isLoading, type) {
             const el = document.getElementById(type);
             const textEl = document.getElementById(type === 'stt-source-loading' ? 'stt-source-text' : 'stt-translated-text');
-            if(isLoading) {
-                el.classList.remove('hidden'); el.classList.add('flex');
-                textEl.classList.add('hidden'); textEl.innerHTML = '';
+            if (!el || !textEl) return;
+            if (isLoading) {
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+                textEl.classList.add('hidden');
+                textEl.innerHTML = '';
             } else {
-                el.classList.add('hidden'); el.classList.remove('flex');
+                el.classList.add('hidden');
+                el.classList.remove('flex');
                 textEl.classList.remove('hidden');
             }
         }
 
         async function processAudioWithGemini() {
             if (!currentApiKey) return window.showToast('請先至右上角設定 API 金鑰', 'error'); 
-            if (!audioBase64) return window.showToast('請先上傳音檔', 'warning');
+            if (!audioBase64) return window.showToast('請先上傳或錄製音檔', 'warning');
             
             const btn = document.getElementById('btn-process-audio'); 
             const btnLabel = document.getElementById('btn-process-audio-text');
-            btnLabel.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> AI 深度處理中...'; btn.disabled = true;
+            btnLabel.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> AI 深度處理中...';
+            btn.disabled = true;
 
             const isAuto = document.getElementById('chk-auto-translate').checked; 
             const isSrt = document.getElementById('chk-srt').checked;
@@ -1512,64 +1991,96 @@
             
             document.getElementById('stt-output-section').classList.remove('hidden');
             setUILoading(true, 'stt-source-loading');
-            if(isAuto) setUILoading(true, 'stt-trans-loading');
+            if (isAuto) setUILoading(true, 'stt-trans-loading');
+
+            const fenceMdRegex = new RegExp('\x60\x60\x60markdown\\n?', 'gi');
+            const fenceGenericRegex = new RegExp('\x60\x60\x60\\n?', 'g');
             
             try {
-                let prompt = "請扮演專業的語音轉錄專家。請聆聽音檔並轉錄為流暢的文字。\n【輸出規範】\n1. 絕對不可包含 '```markdown' 或 '```' 等代碼塊標記。\n2. 分段清楚，並將會議中的專有名詞或重要關鍵字使用 **粗體** 標示。\n";
-                if(isSrt && isDia) prompt += "【輸出格式】標準 SRT 字幕，並標記講者。\n";
-                else if(isSrt) prompt += "【輸出格式】標準 SRT 字幕。\n";
-                else if(isDia) prompt += "【輸出格式】逐字稿並標記講者。\n";
-                if(vocab) prompt += `【優先詞庫】${vocab}\n`; 
+                let prompt = "請扮演專業的語音轉錄專家。請聆聽音檔並轉錄為流暢的文字。\n【輸出規範】\n1. 絕對不可包含 Markdown 代碼塊標記。\n2. 分段清楚，並將會議中的專有名詞或重要關鍵字使用 **粗體** 標示。\n";
+                if (isSrt && isDia) prompt += "【輸出格式】標準 SRT 字幕，並標記講者。\n";
+                else if (isSrt) prompt += "【輸出格式】標準 SRT 字幕。\n";
+                else if (isDia) prompt += "【輸出格式】逐字稿並標記講者。\n";
+                if (vocab) prompt += `【優先詞庫】${vocab}\n`; 
 
-                let mt = (audioBlob.type || "audio/mpeg").split(';')[0];
-                if(mt === "audio/mp3") mt = "audio/mpeg"; 
+                const mt = resolveAudioMimeType(audioBlob);
 
-                const payload = { 
-                    contents: [{ role: "user", parts: [{ inlineData: { mimeType: mt, data: audioBase64 } }, { text: prompt }] }], 
-                    generationConfig: { temperature: 0.2 } 
-                };
-                
-                let srcTxt = "";
-                try {
-                    const r35 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELS.STT_TRANSCRIBE}:generateContent?key=${currentApiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-                    const res35 = await r35.json(); 
-                    if (!r35.ok) throw new Error(res35.error?.message || 'STT failed');
-                    srcTxt = res35?.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (!srcTxt || srcTxt.trim() === "") throw new Error("empty response");
-                } catch (e) {
-                    window.showToast(`啟動 ${MODELS.TEXT_AND_TRANSLATE} 備援機制`, 'warning'); 
-                    const r37 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELS.TEXT_AND_TRANSLATE}:generateContent?key=${currentApiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-                    const res37 = await r37.json(); 
-                    if (!r37.ok) throw new Error(`備援錯誤: ${res37.error?.message}`);
-                    srcTxt = res37?.candidates?.[0]?.content?.parts?.[0]?.text || "【未能辨識語音】"; 
-                }
+                const sttResult = await callGeminiAPI({
+                    contents: [{ role: "user", parts: [{ inlineData: { mimeType: mt, data: audioBase64 } }, { text: prompt }] }],
+                    taskCategory: 'REPORT',
+                    contextText: vocab,
+                    maxOutputTokens: TOKEN_LIMITS.STANDARD,
+                    temperature: 0.2
+                });
 
                 setUILoading(false, 'stt-source-loading');
-                const finalSrcText = srcTxt.replace(/```markdown\n?/gi, '').replace(/```\n?/g, '').trim();
-                document.getElementById('stt-source-text').innerHTML = isSrt ? `<pre class="whitespace-pre-wrap">${finalSrcText}</pre>` : marked.parse(finalSrcText);
-                
-                if (isAuto && !finalSrcText.includes("【未能辨識")) {
-                    const trPrompt = `請扮演資深在地化翻譯專家。將以下逐字稿翻譯為繁體中文。\n【輸出規範】\n1. 絕對不可包含 '\`\`\`markdown' 標記。\n2. 請使用清晰的段落排版，並將關鍵字保留 **粗體** 標示。\n\n${finalSrcText}`;
-                    const tRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELS.TEXT_AND_TRANSLATE}:generateContent?key=${currentApiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: trPrompt }] }] }) });
-                    if (tRes.ok) { 
-                        const tr = await tRes.json(); 
-                        const rawTrans = tr?.candidates?.[0]?.content?.parts?.[0]?.text || "翻譯失敗"; 
+                const finalSrcText = (sttResult.text || "【未能辨識語音】").replace(fenceMdRegex, '').replace(fenceGenericRegex, '').trim();
+                const renderedSrcHtml = isSrt ? `<pre class="whitespace-pre-wrap">${escapeHtmlSafe(finalSrcText)}</pre>` : marked.parse(finalSrcText);
+
+                if (sttResult.finishReason === 'MAX_TOKENS') {
+                    const diagHtml = buildDiagnosticHtml({
+                        model: sttResult.model,
+                        appliedThinkingLevel: sttResult.appliedThinkingLevel,
+                        finishReason: sttResult.finishReason,
+                        parseError: null,
+                        usageMetadata: sttResult.usageMetadata,
+                        rawPreview: finalSrcText
+                    });
+                    document.getElementById('stt-source-text').innerHTML = diagHtml + renderedSrcHtml;
+                    if (isAuto) {
                         setUILoading(false, 'stt-trans-loading');
-                        document.getElementById('stt-translated-text').innerHTML = marked.parse(rawTrans.replace(/```markdown\n?/gi, '').replace(/```\n?/g, '').trim());
+                        document.getElementById('stt-translated-text').innerHTML = `<p class="text-amber-600 font-bold">因逐字稿達 MAX_TOKENS 上限被截斷，系統已暫停自動翻譯以避免浪費雙倍 Token。</p>`;
                     }
+                    window.showToast('警告：輸出達 MAX_TOKENS 上限，已顯示診斷資訊', 'warning');
+                } else {
+                    document.getElementById('stt-source-text').innerHTML = renderedSrcHtml;
+
+                    if (isAuto && !finalSrcText.includes("【未能辨識")) {
+                        const trPrompt = `請扮演資深在地化翻譯專家。將以下逐字稿翻譯為繁體中文。\n【輸出規範】\n1. 絕對不可包含代碼塊標記。\n2. 請使用清晰的段落排版，並將關鍵字保留 **粗體** 標示。\n\n${finalSrcText}`;
+                        const trResult = await callGeminiAPI({
+                            contents: [{ role: "user", parts: [{ text: trPrompt }] }],
+                            taskCategory: 'REPORT',
+                            contextText: finalSrcText,
+                            maxOutputTokens: TOKEN_LIMITS.STANDARD,
+                            temperature: 0.2
+                        });
+                        setUILoading(false, 'stt-trans-loading');
+                        const cleanTrans = (trResult.text || "翻譯失敗").replace(fenceMdRegex, '').replace(fenceGenericRegex, '').trim();
+                        if (trResult.finishReason === 'MAX_TOKENS') {
+                            document.getElementById('stt-translated-text').innerHTML = buildDiagnosticHtml({
+                                model: trResult.model,
+                                appliedThinkingLevel: trResult.appliedThinkingLevel,
+                                finishReason: trResult.finishReason,
+                                parseError: null,
+                                usageMetadata: trResult.usageMetadata,
+                                rawPreview: cleanTrans
+                            }) + marked.parse(cleanTrans);
+                            window.showToast('翻譯結果達 MAX_TOKENS，已顯示診斷報告', 'warning');
+                        } else {
+                            document.getElementById('stt-translated-text').innerHTML = marked.parse(cleanTrans);
+                        }
+                    } else if (isAuto) {
+                        setUILoading(false, 'stt-trans-loading');
+                    }
+
+                    window.showToast('AI 處理完畢！', 'success');
                 }
                 
-                if (isSrt) { document.getElementById('btn-export-srt').classList.remove('hidden'); document.getElementById('label-srt-active').classList.replace('hidden', 'inline-block'); }
-                else { document.getElementById('btn-export-srt').classList.add('hidden'); document.getElementById('label-srt-active').classList.replace('inline-block', 'hidden'); }
-                
-                window.showToast('AI 處理完畢！', 'success'); 
+                if (isSrt) {
+                    document.getElementById('btn-export-srt').classList.remove('hidden');
+                    document.getElementById('label-srt-active').classList.replace('hidden', 'inline-block');
+                } else {
+                    document.getElementById('btn-export-srt').classList.add('hidden');
+                    document.getElementById('label-srt-active').classList.replace('inline-block', 'hidden');
+                }
             } catch (err) {
                 setUILoading(false, 'stt-source-loading');
-                if(isAuto) setUILoading(false, 'stt-trans-loading');
-                document.getElementById('stt-source-text').innerHTML = `<p class="text-red-500 font-bold">【處理錯誤】</p><p>${err.message}</p>`; 
+                if (isAuto) setUILoading(false, 'stt-trans-loading');
+                document.getElementById('stt-source-text').innerHTML = `<p class="text-red-500 font-bold">【處理錯誤】</p><p>${escapeHtmlSafe(err.message)}</p>`; 
                 window.showToast(`處理失敗: ${err.message}`, 'error');
             } finally { 
-                btnLabel.innerHTML = '開始 AI 語音處理'; btn.disabled = false; 
+                btnLabel.innerHTML = '開始 AI 語音處理';
+                btn.disabled = false; 
             }
         }
 
@@ -1583,48 +2094,71 @@
             const tone = document.getElementById('translation-tone').value; 
             const tLang = document.getElementById('translation-target-lang').value;
             
-            btn.disabled = true; btnLabel.innerHTML = 'AI 翻譯排版中...';
+            btn.disabled = true;
+            btnLabel.innerHTML = 'AI 翻譯排版中...';
             document.getElementById('translation-loading').classList.remove('hidden'); 
             document.getElementById('translation-loading').classList.add('flex');
+
+            const fenceMdRegex = new RegExp('\x60\x60\x60markdown\\n?', 'gi');
+            const fenceGenericRegex = new RegExp('\x60\x60\x60\\n?', 'g');
             
             try {
-                const prompt = `請扮演專業翻譯人員。將以下文字翻譯成 ${tLang}。 Tone & Style: "${tone}". \n【輸出規範】\n1. 絕對不可包含 '\`\`\`markdown' 標記。\n2. 使用清晰的 Markdown 段落排版，並將關鍵概念使用 **粗體** 標示。\n\nText:\n${txt}`;
-                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELS.TEXT_AND_TRANSLATE}:generateContent?key=${currentApiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }] }) });
-                const data = await res.json(); 
-                if (!res.ok) throw new Error(data.error?.message);
-                const outTxt = data?.candidates?.[0]?.content?.parts?.[0]?.text || "翻譯失敗";
-                document.getElementById('text-output').innerHTML = marked.parse(outTxt.replace(/```markdown\n?/gi, '').replace(/```\n?/g, '').trim());
-                window.showToast('AI 翻譯排版完成', 'success');
+                const prompt = `請扮演專業翻譯人員。將以下文字翻譯成 ${tLang}。 Tone & Style: "${tone}". \n【輸出規範】\n1. 絕對不可包含代碼塊標記。\n2. 使用清晰的 Markdown 段落排版，並將關鍵概念使用 **粗體** 標示。\n\nText:\n${txt}`;
+                const res = await callGeminiAPI({
+                    contents: [{ role: "user", parts: [{ text: prompt }] }],
+                    taskCategory: 'REPORT',
+                    contextText: txt,
+                    maxOutputTokens: TOKEN_LIMITS.STANDARD,
+                    temperature: 0.2
+                });
+
+                const outTxt = (res.text || "翻譯失敗").replace(fenceMdRegex, '').replace(fenceGenericRegex, '').trim();
+                if (res.finishReason === 'MAX_TOKENS') {
+                    document.getElementById('text-output').innerHTML = buildDiagnosticHtml({
+                        model: res.model,
+                        appliedThinkingLevel: res.appliedThinkingLevel,
+                        finishReason: res.finishReason,
+                        parseError: null,
+                        usageMetadata: res.usageMetadata,
+                        rawPreview: outTxt
+                    }) + marked.parse(outTxt);
+                    window.showToast('警告：翻譯達 MAX_TOKENS 上限，已顯示診斷資訊', 'warning');
+                } else {
+                    document.getElementById('text-output').innerHTML = marked.parse(outTxt);
+                    window.showToast('AI 翻譯排版完成', 'success');
+                }
             } catch (e) { 
                 window.showToast(`翻譯失敗: ${e.message}`, 'error'); 
             } finally { 
-                btn.disabled = false; btnLabel.innerHTML = '開始智慧翻譯';
+                btn.disabled = false;
+                btnLabel.innerHTML = '開始智慧翻譯';
                 document.getElementById('translation-loading').classList.replace('flex', 'hidden'); 
             }
         }
 
-        // ==========================================
-        // AI 智慧助手：Few-Shot JSON 強制結構輸出
-        // ==========================================
         async function runAIAssistant(type) {
-            if(!currentApiKey) return window.showToast('請先設定 API 金鑰', 'error');
+            if (!currentApiKey) return window.showToast('請先設定 API 金鑰', 'error');
             const txt = document.getElementById('stt-source-text').innerText.trim(); 
-            if(!txt || txt.includes('【錯誤】')) return window.showToast('無有效的逐字稿內容', 'warning');
+            if (!txt || txt.includes('【處理錯誤】')) return window.showToast('無有效的逐字稿內容', 'warning');
             
             const l = document.getElementById('ai-assistant-loading'); 
             const o = document.getElementById('ai-assistant-output'); 
             const lt = document.getElementById('ai-assistant-loading-text');
             
-            l.classList.remove('hidden'); l.classList.add('flex'); o.innerHTML = ''; 
+            l.classList.remove('hidden');
+            l.classList.add('flex');
+            o.innerHTML = ''; 
             
             let sysPrompt = "";
-            let userPrompt = `內容：\n${txt}`;
+            let taskCategory = 'LIGHT';
+            const userPrompt = `內容：\n${txt}`;
 
-            if(type === 'summary') { 
-                lt.textContent='AI 正在運用 JSON 結構生成企業級摘要...'; 
+            if (type === 'summary') { 
+                taskCategory = 'LIGHT';
+                lt.textContent = 'AI 正在運用 JSON 結構生成企業級摘要...'; 
                 sysPrompt = `你是一位企業級高階幕僚。請針對提供的內容提取出最重要的核心要點，並以 JSON 格式回傳。
 【強制規範】
-1. 僅回傳純 JSON 字串，絕不可包含任何 Markdown (如 \`\`\`json) 標記。
+1. 僅回傳純 JSON 字串，絕不可包含任何 Markdown 代碼塊標記。
 2. JSON 結構必須 100% 符合以下範例：
 {
   "title": "會議重點摘要",
@@ -1633,12 +2167,12 @@
     { "keyword": "第二項關鍵字", "detail": "詳細說明與決議" }
   ]
 }`; 
-            } 
-            else if(type === 'action') { 
-                lt.textContent='AI 正在透過 JSON 解析提取待辦事項...'; 
+            } else if (type === 'action') { 
+                taskCategory = 'LIGHT';
+                lt.textContent = 'AI 正在透過 JSON 解析提取待辦事項...'; 
                 sysPrompt = `你是一位專業的專案經理。請從內容中提取所有待辦事項與行動項目，並以 JSON 格式回傳。
 【強制規範】
-1. 僅回傳純 JSON 字串，絕不可包含任何 Markdown (如 \`\`\`json) 標記。
+1. 僅回傳純 JSON 字串，絕不可包含任何 Markdown 代碼塊標記。
 2. JSON 結構必須 100% 符合以下範例：
 {
   "title": "待辦事項清單",
@@ -1646,12 +2180,12 @@
     { "assignee": "負責人或單位(若無則填未指定)", "task": "任務具體內容與目標", "deadline": "時間或期限(若無填無)" }
   ]
 }`; 
-            } 
-            else { 
-                lt.textContent='AI 正在進行文法潤飾與結構重組...'; 
+            } else { 
+                taskCategory = 'REPORT';
+                lt.textContent = 'AI 正在進行文法潤飾與結構重組...'; 
                 sysPrompt = `你是一位專業的文案編輯。請針對內容進行專業文法潤飾與排版優化，消除口語贅字，並以 JSON 格式回傳。
 【強制規範】
-1. 僅回傳純 JSON 字串，絕不可包含任何 Markdown (如 \`\`\`json) 標記。
+1. 僅回傳純 JSON 字串，絕不可包含任何 Markdown 代碼塊標記。
 2. JSON 結構必須 100% 符合以下範例，每一段落放入陣列：
 {
   "title": "專業文法潤飾結果",
@@ -1663,78 +2197,83 @@
             }
             
             try {
-                const payload = {
+                const res = await callGeminiAPI({
                     systemInstruction: { parts: [{ text: sysPrompt }] },
                     contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-                    generationConfig: {
-                        temperature: 0.2,
-                        responseMimeType: "application/json" // 錨定 Gemini 官方 JSON 模式
-                    }
-                };
-
-                const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELS.TEXT_AND_TRANSLATE}:generateContent?key=${currentApiKey}`, { 
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) 
+                    taskCategory,
+                    contextText: txt,
+                    maxOutputTokens: TOKEN_LIMITS.LONG_JSON,
+                    temperature: 0.2,
+                    responseMimeType: "application/json"
                 });
-                const j = await r.json(); 
-                if(!r.ok) throw new Error(j.error?.message);
+
+                const { data, parseError } = parseJSONWithDiagnostics(res.text);
+
+                if (res.finishReason === 'MAX_TOKENS' || parseError || !data) {
+                    o.innerHTML = buildDiagnosticHtml({
+                        model: res.model,
+                        appliedThinkingLevel: res.appliedThinkingLevel,
+                        finishReason: res.finishReason,
+                        parseError: parseError || 'JSON 結構為空或欄位不符',
+                        usageMetadata: res.usageMetadata,
+                        rawPreview: res.text,
+                        darkTheme: true
+                    });
+                    window.showToast('偵測到 MAX_TOKENS 或 JSON 解析異常，已輸出診斷明細', 'warning');
+                    return;
+                }
+
+                let html = `<h3 class="text-brand-300 font-bold text-xl mb-4 border-b border-slate-600 pb-2"><i class="fas fa-sparkles"></i> ${escapeHtmlSafe(data.title || 'AI 分析結果')}</h3>`;
                 
-                const rawText = j?.candidates?.[0]?.content?.parts?.[0]?.text;
-                
-                // 啟動企業級自癒解析模組
-                const data = extractAndParseJSON(rawText);
-                
-                if (data) {
-                    // JSON 成功解析，動態生成排版 HTML
-                    let html = `<h3 class="text-brand-300 font-bold text-xl mb-4 border-b border-slate-600 pb-2"><i class="fas fa-sparkles"></i> ${data.title || 'AI 分析結果'}</h3>`;
-                    
-                    if (type === 'summary' && data.points) {
-                        html += `<ul class="space-y-4">`;
-                        data.points.forEach(p => {
-                            html += `<li class="flex flex-col sm:flex-row sm:items-start gap-2">
-                                <span class="bg-brand-900/40 text-brand-300 font-bold px-2.5 py-1 rounded border border-brand-700/50 shrink-0 mt-0.5">${p.keyword}</span>
-                                <span class="text-slate-200 leading-relaxed">${p.detail}</span>
-                            </li>`;
-                        });
-                        html += `</ul>`;
-                    } else if (type === 'action' && data.tasks) {
-                        html += `<div class="space-y-3">`;
-                        data.tasks.forEach(t => {
-                            html += `<div class="bg-slate-700/40 p-4 rounded-xl border border-slate-600 hover:border-emerald-500/50 transition-colors">
-                                <div class="flex items-start gap-3">
-                                    <i class="far fa-check-square text-emerald-400 mt-1 text-lg shrink-0"></i> 
-                                    <div class="flex flex-col gap-1.5">
-                                        <strong class="text-emerald-300 text-base">${t.task}</strong>
-                                        <div class="flex flex-wrap gap-3 text-xs text-slate-400 font-medium">
-                                            <span class="bg-slate-800/80 px-2 py-1 rounded"><i class="fas fa-user text-slate-500 mr-1"></i> ${t.assignee}</span>
-                                            <span class="bg-slate-800/80 px-2 py-1 rounded"><i class="far fa-clock text-slate-500 mr-1"></i> ${t.deadline}</span>
-                                        </div>
+                if (type === 'summary' && Array.isArray(data.points)) {
+                    html += `<ul class="space-y-4">`;
+                    data.points.forEach(p => {
+                        html += `<li class="flex flex-col sm:flex-row sm:items-start gap-2">
+                            <span class="bg-brand-900/40 text-brand-300 font-bold px-2.5 py-1 rounded border border-brand-700/50 shrink-0 mt-0.5">${escapeHtmlSafe(p.keyword)}</span>
+                            <span class="text-slate-200 leading-relaxed">${escapeHtmlSafe(p.detail)}</span>
+                        </li>`;
+                    });
+                    html += `</ul>`;
+                } else if (type === 'action' && Array.isArray(data.tasks)) {
+                    html += `<div class="space-y-3">`;
+                    data.tasks.forEach(t => {
+                        html += `<div class="bg-slate-700/40 p-4 rounded-xl border border-slate-600 hover:border-emerald-500/50 transition-colors">
+                            <div class="flex items-start gap-3">
+                                <i class="far fa-check-square text-emerald-400 mt-1 text-lg shrink-0"></i> 
+                                <div class="flex flex-col gap-1.5">
+                                    <strong class="text-emerald-300 text-base">${escapeHtmlSafe(t.task)}</strong>
+                                    <div class="flex flex-wrap gap-3 text-xs text-slate-400 font-medium">
+                                        <span class="bg-slate-800/80 px-2 py-1 rounded"><i class="fas fa-user text-slate-500 mr-1"></i> ${escapeHtmlSafe(t.assignee)}</span>
+                                        <span class="bg-slate-800/80 px-2 py-1 rounded"><i class="far fa-clock text-slate-500 mr-1"></i> ${escapeHtmlSafe(t.deadline)}</span>
                                     </div>
                                 </div>
-                            </div>`;
-                        });
-                        html += `</div>`;
-                    } else if (type === 'grammar' && data.paragraphs) {
-                        data.paragraphs.forEach(p => {
-                            html += `<p class="text-slate-200 leading-relaxed mb-4 indent-4">${p}</p>`;
-                        });
-                    }
-                    o.innerHTML = html;
-                } else {
-                    // 若 JSON 徹底損毀，啟動 Fallback 降級處理 (預防白屏)
-                    console.warn("觸發 Fallback 降級：使用原始 Markdown 渲染");
-                    o.innerHTML = marked.parse(rawText || "生成失敗。");
+                            </div>
+                        </div>`;
+                    });
+                    html += `</div>`;
+                } else if (type === 'grammar' && Array.isArray(data.paragraphs)) {
+                    data.paragraphs.forEach(p => {
+                        html += `<p class="text-slate-200 leading-relaxed mb-4 indent-4">${escapeHtmlSafe(p)}</p>`;
+                    });
                 }
-                
+                o.innerHTML = html;
                 window.showToast('AI 分析與精美排版完成', 'success');
-            } catch(e) { 
-                o.innerHTML = `<div class="bg-red-900/20 border border-red-500/30 p-4 rounded-xl"><p class="text-red-400 font-bold m-0"><i class="fas fa-exclamation-triangle"></i> 生成錯誤</p><p class="text-sm text-red-300 mt-1">${e.message}</p></div>`; 
+            } catch (e) { 
+                o.innerHTML = `<div class="bg-red-900/20 border border-red-500/30 p-4 rounded-xl"><p class="text-red-400 font-bold m-0"><i class="fas fa-exclamation-triangle"></i> 生成錯誤</p><p class="text-sm text-red-300 mt-1">${escapeHtmlSafe(e.message)}</p></div>`; 
                 window.showToast('生成失敗', 'error');
-            } finally { l.classList.replace('flex', 'hidden'); }
+            } finally {
+                l.classList.replace('flex', 'hidden');
+            }
         }
 
+        // ==========================================
+        // Gemini TTS 母語高音質朗讀引擎
+        // ==========================================
         function base64ToArrayBuffer(base64) {
-            const bin = window.atob(base64); const bytes = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return bytes.buffer;
+            const bin = window.atob(base64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return bytes.buffer;
         }
 
         async function playTranslatedAudio() {
@@ -1744,13 +2283,14 @@
             
             const btn = document.getElementById('btn-play-audio'); 
             const btnLabel = document.getElementById('btn-play-audio-label');
-            btn.disabled = true; btnLabel.innerHTML = '連線準備中...';
+            btn.disabled = true;
+            btnLabel.innerHTML = '連線準備中...';
 
             try {
                 const chunks = text.match(/[^。！？.!?\n]+[。！？.!?\n]+/g) || [text];
                 btnLabel.innerHTML = '<span class="animate-pulse">雲端串流朗讀中...</span>';
                 
-                for (let chunk of chunks) {
+                for (const chunk of chunks) {
                     if (!chunk.trim()) continue;
                     
                     const ttsPrompt = `TTS the following text:\n${chunk}`;
@@ -1762,25 +2302,30 @@
                         }
                     };
 
-                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELS.TTS_VOICE}:generateContent?key=${currentApiKey}`, {
-                        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODELS.TTS_VOICE}:generateContent?key=${encodeURIComponent(currentApiKey)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
                     });
 
+                    const result = await response.json().catch(() => ({}));
+                    if (result?.usageMetadata) {
+                        recordAndRenderUsage(getSelectedModel(), result.usageMetadata);
+                    }
+
                     if (!response.ok) {
-                        const errorData = await response.json();
-                        throw new Error(`Google 伺服器回應: ${errorData.error?.message || response.status}`);
+                        throw new Error(`Google 伺服器回應: ${result.error?.message || response.status}`);
                     }
                     
-                    const result = await response.json();
-                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const part = (result?.candidates?.[0]?.content?.parts || []).find(p => p?.inlineData?.data);
                     if (!part?.inlineData?.data) throw new Error('模型未回傳音訊檔案');
 
-                    const audioBase64 = part.inlineData.data;
+                    const ttsAudioBase64 = part.inlineData.data;
                     const mimeType = part.inlineData.mimeType || "audio/pcm;rate=24000";
                     const rateMatch = mimeType.match(/rate=(\d+)/);
                     const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
 
-                    const pcmData = base64ToArrayBuffer(audioBase64);
+                    const pcmData = base64ToArrayBuffer(ttsAudioBase64);
                     const pcm16 = new Int16Array(pcmData); 
                     
                     const audioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -1795,14 +2340,18 @@
                     source.connect(audioContext.destination);
                     
                     await new Promise((res) => {
-                        source.onended = res;
+                        source.onended = () => {
+                            audioContext.close().catch(() => {});
+                            res();
+                        };
                         source.start(0);
                     });
                 }
             } catch (e) { 
                 window.showToast(`語音播放失敗: ${e.message}`, 'error'); 
             } finally { 
-                btn.disabled = false; btnLabel.innerHTML = '母語高音質朗讀'; 
+                btn.disabled = false;
+                btnLabel.innerHTML = '母語高音質朗讀'; 
             }
         }
     </script>
